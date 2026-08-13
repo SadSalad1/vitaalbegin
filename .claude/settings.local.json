@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:vitaalbegin.be)",
+      "PowerShell(Invoke-WebRequest -Uri \"http://localhost:3000\" -UseBasicParsing -TimeoutSec 5)",
+      "PowerShell(Invoke-WebRequest -Uri \"http://localhost:3000/api/services\" -UseBasicParsing -TimeoutSec 10 | Select-Object StatusCode, @{N='Content';E={$_.Content | ConvertFrom-Json | ConvertTo-Json -Depth 2}})",
+      "PowerShell($r = Invoke-WebRequest -Uri \"http://localhost:3000/api/services\" -UseBasicParsing -TimeoutSec 10; Write-Output \"Status: $\\($r.StatusCode\\)\"; Write-Output $r.Content)",
+      "PowerShell($r = Invoke-WebRequest -Uri \"http://localhost:3000/api/products\" -UseBasicParsing -TimeoutSec 10; Write-Output \"Status: $\\($r.StatusCode\\)\"; Write-Output $r.Content)",
+      "PowerShell(docker exec vitaalbegin_db /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$env:DB_PASSWORD\" -C -Q \"SELECT name FROM sys.databases\" 2>&1)",
+      "PowerShell(docker exec vitaalbegin_db /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$env:DB_PASSWORD\" -No -C -Q \"USE vitaalbegin; INSERT INTO services \\(name, description, price, duration, isActive\\) VALUES \\('Acupunctuur behandeling', 'Een persoonlijke acupunctuurbehandeling waarbij fijne naalden op specifieke punten van het lichaam worden geplaatst. Effectief bij zwangerschapsklachten, stuitligging \\(moxibustie\\), fertiliteitsondersteuning en algemene spanningsklachten. De behandeling is ontspannend en pijnloos.', 55.00, 30, 1\\)\" 2>&1)",
+      "PowerShell(docker exec vitaalbegin_db /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P $pw -No -Q \"USE vitaalbegin_db; INSERT INTO services \\(name, description, price, duration, isActive\\) VALUES \\('Acupunctuur behandeling', 'Een persoonlijke acupunctuurbehandeling waarbij fijne naalden op specifieke punten van het lichaam worden geplaatst. Effectief bij zwangerschapsklachten, stuitligging \\(moxibustie\\), fertiliteitsondersteuning en algemene spanningsklachten. De behandeling is ontspannend en pijnloos.', 55.00, 30, 1\\)\" 2>&1)",
+      "PowerShell($pw = 'zT:;kXu6tLoY3NA%jYER')",
+      "Bash(docker exec *)",
+      "Bash(timeout 15 docker logs vitaalbegin_api -f)",
+      "Bash(docker restart *)",
+      "Bash(timeout 20 bash -c \"until docker logs vitaalbegin_api 2>&1 | grep -q 'contact.*POST\\\\|ContactController\\\\|successfully started'; do sleep 2; done; docker logs vitaalbegin_api --tail 20 2>&1\")",
+      "Bash(curl -s \"https://dev-ztzr887furgmabue.eu.auth0.com/.well-known/openid-configuration\")",
+      "Bash(python -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\('issuer:', d['issuer']\\); print\\('authorization_endpoint:', d['authorization_endpoint']\\)\")",
+      "Bash(timeout 30 bash -c \"until docker logs vitaalbegin_frontend 2>&1 | grep -q 'compiled\\\\|Compiled\\\\|ready\\\\|Ready\\\\|localhost:4200'; do sleep 3; done; echo KLAAR\")",
+      "Bash(timeout 40 bash -c \"until docker logs vitaalbegin_frontend 2>&1 | tail -20 | grep -qE 'bundle generation complete|Watching for file|localhost:4200'; do sleep 3; done; docker logs vitaalbegin_frontend 2>&1 | grep -E 'complete|failed|error TS|NG8|NG2' | grep -v Watchpack | tail -10\")"
+    ]
+  }
+}
