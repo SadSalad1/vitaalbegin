@@ -1,0 +1,132 @@
+<!-- Page header -->
+<div class="page-header">
+  <div class="container">
+    <h1>Onze diensten</h1>
+    <p>Professionele begeleiding op maat — van zwangerschap tot na de bevalling.</p>
+  </div>
+</div>
+
+<!-- Intro blokken -->
+<section class="section">
+  <div class="container">
+    <div class="diensten-intro">
+
+      <div class="dienst-highlight">
+        <div class="dienst-highlight__icon">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/>
+          </svg>
+        </div>
+        <div>
+          <h2>Vroedvrouw aan huis</h2>
+          <p>
+            Als vroedvrouw kom ik bij jou thuis — in regio Herentals en omgeving. Ik begeleid je doorheen de zwangerschap,
+            bevalling en postnatale periode. Met 28+ jaar ervaring bied ik persoonlijke, warme zorg op jouw tempo.
+          </p>
+          <ul class="dienst-highlight__list">
+            <li>Prenatale begeleiding en zwangerschapsopvolging</li>
+            <li>Postnatale zorgen na de bevalling</li>
+            <li>Borstvoedingsbegeleiding (specialist sinds 2005)</li>
+            <li>Babymassage en ouderschap begeleiding</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="dienst-highlight">
+        <div class="dienst-highlight__icon">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="9"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l3 3"/>
+          </svg>
+        </div>
+        <div>
+          <h2>Acupunctuur</h2>
+          <p>
+            In mijn praktijk in Westerlo en Turnhout behandel ik met acupunctuur diverse klachten verbonden aan
+            zwangerschap, fertiliteit en algemeen welzijn. Acupunctuur is een veilige, effectieve aanvulling op
+            de reguliere zorg.
+          </p>
+          <ul class="dienst-highlight__list">
+            <li>Zwangerschapsklachten (misselijkheid, rugpijn, ...)</li>
+            <li>Stuitligging – moxibustie behandeling</li>
+            <li>Fertiliteitsondersteuning</li>
+            <li>Algemene klachten en ontspanning</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Services uit de backend -->
+<section class="section section--alt">
+  <div class="container">
+    <div class="section__header">
+      <h2 class="section__title">Boek een sessie</h2>
+      <div class="divider"></div>
+      <p class="section__subtitle">Kies de dienst die bij jou past en plan eenvoudig een afspraak.</p>
+    </div>
+
+    @if (loading) {
+      <div class="loading-state">
+        <div class="spinner"></div>
+        <p>Diensten worden geladen…</p>
+      </div>
+    } @else if (error) {
+      <div class="error-state">
+        <p>De diensten konden niet worden geladen. Probeer het later opnieuw of neem contact op.</p>
+      </div>
+    } @else if (services.length === 0) {
+      <div class="empty-state">
+        <p>Momenteel zijn er geen diensten beschikbaar. Neem contact op voor meer info.</p>
+      </div>
+    } @else {
+      <div class="services-grid">
+        @for (service of services; track service.id) {
+          <div class="service-item">
+            <div class="service-item__header">
+              <h3>{{ service.name }}</h3>
+              <div class="service-item__meta">
+                <span class="badge">{{ service.duration }} min</span>
+                <span class="service-item__price">€ {{ service.price }}</span>
+              </div>
+            </div>
+            <p class="service-item__desc">{{ service.description }}</p>
+            <a routerLink="/boeken" class="btn btn--primary">Boek nu</a>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</section>
+
+<!-- Locaties -->
+<section class="section">
+  <div class="container">
+    <div class="section__header">
+      <h2 class="section__title">Waar vind je mij?</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="locaties">
+      <div class="locatie-card">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+        </svg>
+        <h3>Tongerlo (Westerlo)</h3>
+        <p>Vroedvrouw aan huis in de regio Herentals en Westerlo. Acupunctuur in de praktijk.</p>
+        <a href="tel:+32485203675" class="btn btn--outline" style="margin-top: 1rem">0485 203 675</a>
+      </div>
+      <div class="locatie-card">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+        </svg>
+        <h3>Turnhout</h3>
+        <p>Acupunctuur praktijk in Turnhout, bereikbaar voor de gehele Kempen regio.</p>
+        <a href="tel:+32485203675" class="btn btn--outline" style="margin-top: 1rem">0485 203 675</a>
+      </div>
+    </div>
+  </div>
+</section>
