@@ -3,9 +3,9 @@
 /node_modules
 /build
 
-
 #locale package.json
 package-lock.json
+
 
 
 # Logs
