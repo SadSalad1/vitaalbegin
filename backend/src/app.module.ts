@@ -1,0 +1,53 @@
+import { Module } from '@nestjs/common';
+import { ConfigModule, ConfigService } from '@nestjs/config';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { AppController } from './app.controller';
+import { AppService } from './app.service';
+import { Product } from './products/product.entity';
+import { Service } from './services/service.entity';
+import { Appointment } from './appointments/appointment.entity';
+import { ServicesModule } from './services/service.module';
+import { ProductsModule } from './products/product.module';
+import { AppointmentsModule } from './appointments/appointment.module';
+import { AuthModule } from './auth/auth.module';
+import { ContactModule } from './contact/contact.module';
+
+
+@Module({
+  imports: [
+    // Stap 1: Laad .env bestand globaal in de hele app
+    ConfigModule.forRoot({
+      isGlobal: true,
+    }),
+
+    // Stap 2: Verbind met SQL Server via TypeORM
+    TypeOrmModule.forRootAsync({
+      imports: [ConfigModule],
+      inject: [ConfigService],
+      useFactory: (configService: ConfigService) => ({
+        type: 'mssql',
+        host: 'sqlserver',        // naam van de Docker service!
+        port: 1433,
+        username: 'sa',
+        password: configService.get<string>('DB_PASSWORD'),
+        database: configService.get<string>('DB_NAME'),
+        entities: [Product, Service, Appointment],
+        synchronize: true,        // automatisch tabellen aanmaken
+        retryAttempts: 10,       // probeer 10 keer opnieuw
+        retryDelay: 3000,        // wacht 3 seconden tussen pogingen
+        options: {
+          encrypt: false,         // geen SSL nodig lokaal
+          trustServerCertificate: true,
+        },
+      }),
+    }),
+    AuthModule,
+    ServicesModule,
+    ProductsModule,
+    AppointmentsModule,
+    ContactModule,
+  ],
+  controllers: [AppController],
+  providers: [AppService],
+})
+export class AppModule {}

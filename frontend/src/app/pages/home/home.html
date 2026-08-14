@@ -1,0 +1,207 @@
+<!-- HERO -->
+<section class="hero">
+  <div class="hero__overlay"></div>
+  <div class="container hero__content">
+    <span class="hero__badge">Vroedvrouw &amp; Acupunctuur</span>
+    <h1 class="hero__title">Een vitaal begin<br><em>voor jou en je kindje</em></h1>
+    <p class="hero__subtitle">
+      Professionele begeleiding aan huis in regio Herentals, Westerlo en Turnhout.<br>
+      28+ jaar ervaring als vroedvrouw.
+    </p>
+    <div class="hero__actions">
+      <a routerLink="/boeken" class="btn btn--white">Afspraak boeken</a>
+      <a routerLink="/diensten" class="btn btn--outline-white">Onze diensten</a>
+    </div>
+  </div>
+</section>
+
+<!-- DIENSTEN PREVIEW -->
+<section class="section">
+  <div class="container">
+    <div class="section__header">
+      <h2 class="section__title">Wat kan ik voor jou doen?</h2>
+      <div class="divider"></div>
+      <p class="section__subtitle">Inge begeleidt je van voor de zwangerschap tot na de bevalling — thuis, op jouw tempo.</p>
+    </div>
+
+    @if (services.length > 0) {
+      <div class="grid-3">
+        @for (service of services; track service.id) {
+          <div class="card service-card">
+            <div class="service-card__icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12a7.5 7.5 0 0015 0m-15 0a7.5 7.5 0 1115 0m-15 0H3m16.5 0H21m-1.5 0H12m-8.457 3.077l1.41-.513m14.095-5.13l1.41-.513M5.106 17.785l1.15-.964m11.49-9.642l1.149-.964M7.501 19.795l.75-1.3m7.5-12.99l.75-1.3m-6.063 16.658l.26-1.477m2.605-14.772l.26-1.477m0 17.726l-.26-1.477M10.698 4.614l-.26-1.477"/>
+              </svg>
+            </div>
+            <div class="service-card__body">
+              <h3>{{ service.name }}</h3>
+              <p>{{ service.description | slice:0:120 }}{{ service.description.length > 120 ? '…' : '' }}</p>
+              <div class="service-card__meta">
+                <span class="badge">{{ service.duration }} min</span>
+                <span class="badge badge--price">€ {{ service.price }}</span>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    } @else {
+      <div class="grid-3">
+        <div class="card service-card">
+          <div class="service-card__icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/>
+            </svg>
+          </div>
+          <div class="service-card__body">
+            <h3>Vroedvrouw aan huis</h3>
+            <p>Prenatale en postnatale begeleiding, borstvoedingsbegeleiding en zwangerschapszorg bij jou thuis.</p>
+          </div>
+        </div>
+        <div class="card service-card">
+          <div class="service-card__icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l3 3"/>
+            </svg>
+          </div>
+          <div class="service-card__body">
+            <h3>Acupunctuur</h3>
+            <p>Acupunctuur voor zwangerschapsklachten, stuitligging, fertiliteit en algemeen welzijn.</p>
+          </div>
+        </div>
+        <div class="card service-card">
+          <div class="service-card__icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/>
+            </svg>
+          </div>
+          <div class="service-card__body">
+            <h3>Borstvoedingsbegeleiding</h3>
+            <p>Persoonlijke begeleiding en ondersteuning bij het geven van borstvoeding, thuis bij jou.</p>
+          </div>
+        </div>
+      </div>
+    }
+
+    <div class="section__cta">
+      <a routerLink="/diensten" class="btn btn--outline">Alle diensten bekijken</a>
+    </div>
+  </div>
+</section>
+
+<!-- OVER INGE -->
+<section class="section section--alt">
+  <div class="container">
+    <div class="about">
+      <div class="about__image">
+        <img src="https://vitaalbegin.be/wp-content/uploads/2025/11/mama-edited-768x1024.jpg" alt="Inge Van Goubergen – vroedvrouw en acupuncturist">
+      </div>
+      <div class="about__content">
+        <h2>Inge Van Goubergen</h2>
+        <p class="about__role">Vroedvrouw &amp; Acupuncturist</p>
+        <div class="divider divider--left"></div>
+        <p>
+          "Mensen helpen is altijd mijn grootste drijfveer geweest."
+        </p>
+        <p>
+          Met meer dan <strong>28 jaar ervaring</strong> als vroedvrouw begeleid ik vrouwen en gezinnen doorheen zwangerschap, bevalling en de periode daarna. Sinds 2005 ben ik gespecialiseerd in borstvoedingsbegeleiding en sinds 2022 combineer ik mijn praktijk met acupunctuur.
+        </p>
+        <p>
+          Ik geloof in een holistische benadering: lichaam en geest in balans, met persoonlijke aandacht voor elke vrouw en elk gezin.
+        </p>
+        <div class="about__stats">
+          <div class="about__stat">
+            <span class="about__stat-number">28+</span>
+            <span class="about__stat-label">jaar ervaring</span>
+          </div>
+          <div class="about__stat">
+            <span class="about__stat-number">2005</span>
+            <span class="about__stat-label">borstvoeding specialist</span>
+          </div>
+          <div class="about__stat">
+            <span class="about__stat-number">2</span>
+            <span class="about__stat-label">locaties</span>
+          </div>
+        </div>
+        <a routerLink="/boeken" class="btn btn--primary">Afspraak boeken</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTEN PREVIEW -->
+@if (products.length > 0) {
+<section class="section">
+  <div class="container">
+    <div class="section__header">
+      <h2 class="section__title">Webshop – Lansinoh producten</h2>
+      <div class="divider"></div>
+      <p class="section__subtitle">Kwalitatieve producten voor borstvoeding en babyverzorging.</p>
+    </div>
+    <div class="grid-4">
+      @for (product of products; track product.id) {
+        <div class="card product-card">
+          <div class="product-card__image">
+            @if (product.imageUrl) {
+              <img [src]="product.imageUrl" [alt]="product.name">
+            } @else {
+              <div class="product-card__placeholder">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>
+                </svg>
+              </div>
+            }
+          </div>
+          <div class="product-card__body">
+            <h3>{{ product.name }}</h3>
+            <p class="product-card__price">€ {{ product.price }}</p>
+          </div>
+        </div>
+      }
+    </div>
+    <div class="section__cta">
+      <a routerLink="/webshop" class="btn btn--outline">Naar de webshop</a>
+    </div>
+  </div>
+</section>
+}
+
+<!-- BLOG -->
+<section class="section section--alt">
+  <div class="container">
+    <div class="section__header">
+      <h2 class="section__title">Laatste artikelen</h2>
+      <div class="divider"></div>
+      <p class="section__subtitle">Tips, advies en informatie over zwangerschap, bevalling en borstvoeding.</p>
+    </div>
+    <div class="grid-4">
+      @for (post of blogPosts; track post.title) {
+        <a [href]="post.url" target="_blank" rel="noopener" class="card blog-card">
+          <div class="blog-card__image">
+            <img [src]="post.image" [alt]="post.title">
+          </div>
+          <div class="blog-card__body">
+            <h3>{{ post.title }}</h3>
+            <p>{{ post.excerpt }}</p>
+          </div>
+        </a>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <div class="container cta-banner__content">
+    <h2>Klaar voor een vitaal begin?</h2>
+    <p>Plan vandaag nog een afspraak bij Inge thuis bij jou in de buurt.</p>
+    <div class="cta-banner__actions">
+      <a routerLink="/boeken" class="btn btn--white">Afspraak boeken</a>
+      <a href="tel:+32485203675" class="btn btn--outline-white">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:6px; vertical-align:middle">
+          <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.05 10.93 19.79 19.79 0 01.22 2.3 2 2 0 012.2.22h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.9v2.02z"/>
+        </svg>
+        0485 203 675
+      </a>
+    </div>
+  </div>
+</section>

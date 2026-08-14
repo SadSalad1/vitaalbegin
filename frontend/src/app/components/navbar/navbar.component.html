@@ -1,0 +1,91 @@
+<nav class="navbar" [class.scrolled]="scrolled">
+  <div class="navbar__inner">
+
+    <!-- Logo -->
+    <a class="navbar__logo" routerLink="/" (click)="closeMenu()">
+      <img src="https://vitaalbegin.be/wp-content/uploads/2025/07/Logo.jpg" alt="Vitaal Begin logo">
+      <div>
+        <span class="navbar__logo-text">Vitaal Begin</span>
+        <span class="navbar__logo-sub">Acupunctuur &amp; Vroedvrouw</span>
+      </div>
+    </a>
+
+    <!-- Desktop links -->
+    <ul class="navbar__links">
+      <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a></li>
+      <li><a routerLink="/diensten" routerLinkActive="active">Diensten</a></li>
+      <li><a routerLink="/webshop" routerLinkActive="active">Webshop</a></li>
+      <li><a routerLink="/contact" routerLinkActive="active">Contact</a></li>
+
+      @if (auth.isLoggedIn$ | async) {
+        @if (auth.isAdmin$ | async) {
+          <!-- Admin dropdown -->
+          <li class="admin-dropdown" [class.open]="adminMenuOpen">
+            <button class="admin-dropdown__toggle" (click)="toggleAdminMenu($event)">
+              Beheer <span class="caret">▾</span>
+            </button>
+            @if (adminMenuOpen) {
+              <ul class="admin-dropdown__menu">
+                <li><a routerLink="/admin/diensten" (click)="closeMenu()">Diensten</a></li>
+                <li><a routerLink="/admin/producten" (click)="closeMenu()">Producten</a></li>
+                <li><a routerLink="/admin/afspraken" (click)="closeMenu()">Afspraken</a></li>
+                <li><a routerLink="/admin/gebruikers" (click)="closeMenu()">Gebruikers</a></li>
+              </ul>
+            }
+          </li>
+        } @else {
+          <!-- Gewone gebruiker -->
+          <li><a routerLink="/mijn-afspraken" routerLinkActive="active">Mijn afspraken</a></li>
+          <li><a routerLink="/mijn-bestellingen" routerLinkActive="active">Mijn bestellingen</a></li>
+        }
+      }
+    </ul>
+
+    <!-- Desktop auth -->
+    <div class="navbar__auth">
+      @if (auth.isLoggedIn$ | async) {
+        @if (!(auth.isAdmin$ | async)) {
+          <a routerLink="/boeken" class="btn btn--primary" (click)="closeMenu()">Afspraak boeken</a>
+        }
+        <button class="btn btn--outline" (click)="auth.logout()">Uitloggen</button>
+      } @else {
+        <a routerLink="/login" class="btn btn--primary" (click)="closeMenu()">Inloggen</a>
+      }
+    </div>
+
+    <!-- Hamburger -->
+    <button class="navbar__hamburger" [class.open]="menuOpen" (click)="toggleMenu()" aria-label="Menu openen">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+  </div>
+
+  <!-- Mobile menu -->
+  @if (menuOpen) {
+    <div class="navbar__mobile">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="closeMenu()">Home</a>
+      <a routerLink="/diensten" routerLinkActive="active" (click)="closeMenu()">Diensten</a>
+      <a routerLink="/webshop" routerLinkActive="active" (click)="closeMenu()">Webshop</a>
+      <a routerLink="/contact" routerLinkActive="active" (click)="closeMenu()">Contact</a>
+
+      @if (auth.isLoggedIn$ | async) {
+        @if (auth.isAdmin$ | async) {
+          <span class="mobile-section-label">Beheer</span>
+          <a routerLink="/admin/diensten" routerLinkActive="active" (click)="closeMenu()">— Diensten</a>
+          <a routerLink="/admin/producten" routerLinkActive="active" (click)="closeMenu()">— Producten</a>
+          <a routerLink="/admin/afspraken" routerLinkActive="active" (click)="closeMenu()">— Afspraken</a>
+          <a routerLink="/admin/gebruikers" routerLinkActive="active" (click)="closeMenu()">— Gebruikers</a>
+        } @else {
+          <a routerLink="/boeken" routerLinkActive="active" (click)="closeMenu()">Afspraak boeken</a>
+          <a routerLink="/mijn-afspraken" routerLinkActive="active" (click)="closeMenu()">Mijn afspraken</a>
+          <a routerLink="/mijn-bestellingen" routerLinkActive="active" (click)="closeMenu()">Mijn bestellingen</a>
+        }
+        <button (click)="auth.logout(); closeMenu()">Uitloggen</button>
+      } @else {
+        <a routerLink="/login" class="mobile-login" (click)="closeMenu()">Inloggen</a>
+      }
+    </div>
+  }
+</nav>

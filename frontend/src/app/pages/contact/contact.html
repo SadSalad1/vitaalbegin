@@ -1,0 +1,143 @@
+<div class="page-header">
+  <div class="container">
+    <h1>Contact</h1>
+    <p>Stel gerust jouw vraag — Inge antwoordt zo snel mogelijk.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container contact-layout">
+
+    <!-- Contactformulier -->
+    <div class="contact-form-wrap">
+      <h2>Stuur een bericht</h2>
+
+      @if (success) {
+        <div class="alert alert--success">
+          <strong>Bericht verzonden!</strong> Inge neemt zo snel mogelijk contact met je op.
+        </div>
+      }
+
+      @if (error) {
+        <div class="alert alert--error">
+          Er ging iets mis. Probeer het opnieuw of stuur een e-mail naar
+          <a href="mailto:inge@vitaalbegin.be">inge&#64;vitaalbegin.be</a>.
+        </div>
+      }
+
+      <form #contactForm="ngForm" (ngSubmit)="onSubmit(contactForm)" novalidate>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="naam">Naam *</label>
+            <input
+              id="naam"
+              name="naam"
+              type="text"
+              [(ngModel)]="model.naam"
+              required
+              #naam="ngModel"
+              [class.is-invalid]="naam.invalid && naam.touched"
+              placeholder="Jouw naam"
+            />
+            @if (naam.invalid && naam.touched) {
+              <span class="field-error">Naam is verplicht.</span>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="email">E-mailadres *</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              [(ngModel)]="model.email"
+              required
+              email
+              #email="ngModel"
+              [class.is-invalid]="email.invalid && email.touched"
+              placeholder="jouw@email.be"
+            />
+            @if (email.errors?.['required'] && email.touched) {
+              <span class="field-error">E-mailadres is verplicht.</span>
+            }
+            @if (email.errors?.['email'] && email.touched) {
+              <span class="field-error">Voer een geldig e-mailadres in.</span>
+            }
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="telefoon">Telefoonnummer <span class="optional">(optioneel)</span></label>
+          <input
+            id="telefoon"
+            name="telefoon"
+            type="tel"
+            [(ngModel)]="model.telefoon"
+            placeholder="+32 4xx xx xx xx"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="bericht">Bericht *</label>
+          <textarea
+            id="bericht"
+            name="bericht"
+            [(ngModel)]="model.bericht"
+            required
+            minlength="10"
+            #bericht="ngModel"
+            [class.is-invalid]="bericht.invalid && bericht.touched"
+            placeholder="Schrijf hier jouw vraag of opmerking..."
+            rows="6"
+          ></textarea>
+          @if (bericht.errors?.['required'] && bericht.touched) {
+            <span class="field-error">Bericht is verplicht.</span>
+          }
+          @if (bericht.errors?.['minlength'] && bericht.touched) {
+            <span class="field-error">Bericht moet minstens 10 tekens bevatten.</span>
+          }
+        </div>
+
+        <button
+          type="submit"
+          class="btn btn--primary"
+          [disabled]="sending"
+        >
+          @if (sending) {
+            Bezig met verzenden...
+          } @else {
+            Bericht versturen
+          }
+        </button>
+
+      </form>
+    </div>
+
+    <!-- Contactinfo -->
+    <aside class="contact-info">
+      <h2>Contactgegevens</h2>
+
+      <div class="info-block">
+        <h3>Praktijk Westerlo</h3>
+        <p>Boerenkrijglaan 56<br>2260 Westerlo</p>
+      </div>
+
+      <div class="info-block">
+        <h3>Praktijk Turnhout</h3>
+        <p>Warandestraat 61<br>2300 Turnhout</p>
+      </div>
+
+      <div class="info-block">
+        <h3>E-mail</h3>
+        <p><a href="mailto:inge@vitaalbegin.be">inge&#64;vitaalbegin.be</a></p>
+      </div>
+
+      <div class="info-block">
+        <h3>Openingsuren</h3>
+        <p>Ma – Vr: 9u – 18u<br>Za: op afspraak</p>
+      </div>
+    </aside>
+
+  </div>
+</section>
