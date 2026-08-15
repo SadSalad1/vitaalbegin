@@ -8,11 +8,13 @@ import { Cart } from './cart/cart.entity';
 import { CartItem } from './cart/cart-item.entity';
 import { Order } from './orders/order.entity';
 import { OrderItem } from './orders/order-item.entity';
+import { CustomerProfile } from './profile/customer-profile.entity';
 import { ProductsModule } from './products/product.module';
 import { CartModule } from './cart/cart.module';
 import { OrdersModule } from './orders/order.module';
 import { AuthModule } from './auth/auth.module';
 import { ContactModule } from './contact/contact.module';
+import { ProfileModule } from './profile/profile.module';
 
 
 @Module({
@@ -33,7 +35,7 @@ import { ContactModule } from './contact/contact.module';
         username: 'sa',
         password: configService.get<string>('DB_PASSWORD'),
         database: configService.get<string>('DB_NAME'),
-        entities: [Product, Cart, CartItem, Order, OrderItem],
+        entities: [Product, Cart, CartItem, Order, OrderItem, CustomerProfile],
         synchronize: true,        // automatisch tabellen aanmaken
         retryAttempts: 10,       // probeer 10 keer opnieuw
         retryDelay: 3000,        // wacht 3 seconden tussen pogingen
@@ -48,6 +50,7 @@ import { ContactModule } from './contact/contact.module';
     CartModule,
     OrdersModule,
     ContactModule,
+    ProfileModule,
   ],
   controllers: [AppController],
   providers: [AppService],

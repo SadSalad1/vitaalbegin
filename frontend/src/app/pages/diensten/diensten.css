@@ -36,7 +36,7 @@
 
 .dienst-highlight__photo {
   grid-column: 1 / -1;
-  height: 220px;
+  height: 480px;
   border-radius: 8px;
   overflow: hidden;
 }
@@ -46,6 +46,16 @@
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+/* Portretfoto: laat het gezicht + hoofd volledig zien i.p.v. centreren */
+.dienst-highlight__photo--face img {
+  object-position: 50% 40%;
+}
+
+/* Behandelfoto: laat de patiënt op de tafel mee in beeld komen */
+.dienst-highlight__photo--action img {
+  object-position: 50% 50%;
 }
 
 .dienst-highlight__icon {
@@ -226,6 +236,10 @@
 @media (max-width: 700px) {
   .dienst-highlight {
     grid-template-columns: 1fr;
+  }
+
+  .dienst-highlight__photo {
+    height: 320px;
   }
 
   .locaties {

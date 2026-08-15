@@ -1,4 +1,4 @@
-import { Entity, PrimaryGeneratedColumn, Column, OneToMany, CreateDateColumn } from 'typeorm';
+import { Entity, PrimaryGeneratedColumn, Column, Index, OneToMany, CreateDateColumn } from 'typeorm';
 import { OrderItem } from './order-item.entity';
 
 export enum OrderStatus {
@@ -19,6 +19,13 @@ export class Order {
 
   @Column()
   customerEmail: string;
+
+  // Auth0-ID (sub) van de klant, enkel gevuld als de bestelling geplaatst werd terwijl
+  // de klant ingelogd was. Blijft leeg bij een gast-bestelling. Wordt gebruikt om
+  // "mijn bestellingen" te tonen zonder te vertrouwen op een zelf meegestuurd e-mailadres.
+  @Index()
+  @Column({ nullable: true })
+  auth0UserId: string;
 
   @Column({ nullable: true })
   customerPhone: string;

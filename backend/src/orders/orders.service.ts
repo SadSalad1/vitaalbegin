@@ -4,6 +4,7 @@ import { Repository } from 'typeorm';
 import { Order, OrderStatus } from './order.entity';
 import { OrderItem } from './order-item.entity';
 import { CartService } from '../cart/cart.service';
+import { ProfileService } from '../profile/profile.service';
 import { CreateOrderDto } from './create-order.dto';
 
 @Injectable()
@@ -14,10 +15,12 @@ export class OrdersService {
     @InjectRepository(OrderItem)
     private orderItemRepository: Repository<OrderItem>,
     private cartService: CartService,
+    private profileService: ProfileService,
   ) {}
 
-  // Maakt een bestelling aan op basis van de inhoud van de winkelmand en leegt nadien de mand
-  async createFromCart(cartToken: string, data: CreateOrderDto): Promise<Order> {
+  // Maakt een bestelling aan op basis van de inhoud van de winkelmand en leegt nadien de mand.
+  // auth0UserId is enkel gezet als de klant ingelogd was bij het plaatsen van de bestelling.
+  async createFromCart(cartToken: string, data: CreateOrderDto, auth0UserId?: string): Promise<Order> {
     if (!cartToken) {
       throw new BadRequestException('Header "x-cart-token" is verplicht.');
     }
@@ -39,6 +42,7 @@ export class OrdersService {
 
     const order = this.orderRepository.create({
       ...data,
+      auth0UserId,
       status: OrderStatus.PENDING,
       totalPrice,
       items,
@@ -46,6 +50,18 @@ export class OrdersService {
 
     const savedOrder = await this.orderRepository.save(order);
     await this.cartService.clear(cartToken);
+
+    // Ingelogde klant: profiel bijwerken met de adresgegevens van deze bestelling, zodat het
+    // checkout-formulier de volgende keer vooraf ingevuld kan worden.
+    if (auth0UserId) {
+      await this.profileService.upsertFromOrder(auth0UserId, {
+        phone: data.customerPhone,
+        street: data.street,
+        postalCode: data.postalCode,
+        city: data.city,
+      });
+    }
+
     return savedOrder;
   }
 
@@ -57,10 +73,11 @@ export class OrdersService {
     });
   }
 
-  // Bestellingen van één klant, op e-mailadres
-  findByEmail(email: string): Promise<Order[]> {
+  // Bestellingen van één ingelogde klant, op Auth0-ID (sub) — niet op e-mailadres, dat de
+  // klant zelf zou kunnen meesturen.
+  findByAuth0UserId(auth0UserId: string): Promise<Order[]> {
     return this.orderRepository.find({
-      where: { customerEmail: email },
+      where: { auth0UserId },
       relations: ['items', 'items.product'],
       order: { createdAt: 'DESC' },
     });

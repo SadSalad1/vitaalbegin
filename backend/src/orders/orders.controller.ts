@@ -7,14 +7,15 @@ import {
   Body,
   Param,
   ParseIntPipe,
-  Query,
   Headers,
+  Req,
   UseGuards,
 } from '@nestjs/common';
 import { OrdersService } from './orders.service';
 import { CreateOrderDto } from './create-order.dto';
 import { Order, OrderStatus } from './order.entity';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
+import { OptionalJwtAuthGuard } from '../auth/optional-jwt-auth.guard';
 import { RolesGuard } from '../auth/roles.guard';
 import { Roles } from '../auth/roles.decorator';
 
@@ -22,13 +23,17 @@ import { Roles } from '../auth/roles.decorator';
 export class OrdersController {
   constructor(private readonly ordersService: OrdersService) {}
 
-  // Bestelling plaatsen op basis van de winkelmand van de klant (checkout, geen login nodig)
+  // Bestelling plaatsen op basis van de winkelmand van de klant (checkout, geen login nodig).
+  // OptionalJwtAuthGuard: is de klant toch ingelogd, dan zit req.user gevuld en koppelen we
+  // de bestelling meteen aan die gebruiker — zonder dat inloggen verplicht wordt.
+  @UseGuards(OptionalJwtAuthGuard)
   @Post()
   create(
     @Headers('x-cart-token') cartToken: string,
     @Body() data: CreateOrderDto,
+    @Req() req: any,
   ): Promise<Order> {
-    return this.ordersService.createFromCart(cartToken, data);
+    return this.ordersService.createFromCart(cartToken, data, req.user?.sub);
   }
 
   // Alleen admin mag alle bestellingen zien
@@ -39,12 +44,13 @@ export class OrdersController {
     return this.ordersService.findAll();
   }
 
-  // Klant kan zijn eigen bestellingen opvragen op basis van e-mailadres — vereist login,
-  // anders kon eender wie via een willekeurig e-mailadres andermans bestellingen bekijken.
+  // Klant kan zijn eigen bestellingen opvragen — gekoppeld via het Auth0-ID (sub) uit het
+  // gevalideerde JWT, niet via een e-mailadres dat de klant zelf zou meesturen. Zo kan
+  // niemand door het query-parameter aan te passen andermans bestellingen opvragen.
   @UseGuards(JwtAuthGuard)
   @Get('my')
-  findByEmail(@Query('email') email: string): Promise<Order[]> {
-    return this.ordersService.findByEmail(email);
+  findMine(@Req() req: any): Promise<Order[]> {
+    return this.ordersService.findByAuth0UserId(req.user.sub);
   }
 
   // Vereist login — anders kon eender wie een bestelling van een ander bekijken door

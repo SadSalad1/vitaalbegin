@@ -59,6 +59,15 @@ export interface CreateOrderData {
   city: string;
 }
 
+// Laatst gekende adresgegevens van de ingelogde klant (backend vult dit automatisch aan
+// bij elke bestelling, zodat het checkout-formulier vooraf ingevuld kan worden)
+export interface CustomerProfile {
+  phone?: string;
+  street?: string;
+  postalCode?: string;
+  city?: string;
+}
+
 @Injectable({ providedIn: 'root' })
 export class ApiService {
   private baseUrl = 'http://localhost:3000/api';
@@ -132,8 +141,10 @@ export class ApiService {
     return this.http.post<Order>(`${this.baseUrl}/orders`, data, { headers: this.cartHeaders(cartToken) });
   }
 
-  getMyOrders(email: string): Observable<Order[]> {
-    return this.http.get<Order[]>(`${this.baseUrl}/orders/my`, { params: { email } });
+  // Vereist login — de auth interceptor voegt automatisch de Bearer-token toe, de backend
+  // haalt de eigen bestellingen op via het Auth0-ID in dat token.
+  getMyOrders(): Observable<Order[]> {
+    return this.http.get<Order[]>(`${this.baseUrl}/orders/my`);
   }
 
   getOrder(id: number): Observable<Order> {
@@ -151,6 +162,16 @@ export class ApiService {
 
   deleteOrder(id: number): Observable<void> {
     return this.http.delete<void>(`${this.baseUrl}/orders/${id}`);
+  }
+
+  // ── Profiel (ingelogde klant) ───────────────────────────────────────
+  // Voor het vooraf invullen van het checkout-formulier bij een terugkerende klant
+  getProfile(): Observable<CustomerProfile | null> {
+    return this.http.get<CustomerProfile | null>(`${this.baseUrl}/profile/me`);
+  }
+
+  updateProfile(data: CustomerProfile): Observable<CustomerProfile> {
+    return this.http.put<CustomerProfile>(`${this.baseUrl}/profile/me`, data);
   }
 
   // ── Contact ─────────────────────────────────────────────────────────
