@@ -3,6 +3,10 @@
 /node_modules
 /build
 
+# geüploade productafbeeldingen (blijven lokaal / op de server, niet in git)
+/uploads/*
+!/uploads/**/.gitkeep
+
 
 # Logs
 logs

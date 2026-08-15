@@ -29,6 +29,10 @@ export class AdminProductenComponent implements OnInit {
   saveError = false;
   deleteConfirmId: number | null = null;
 
+  imagePreviewUrl: string | null = null;
+  uploadingImage = false;
+  uploadError = false;
+
   form: FormGroup;
 
   constructor(private api: ApiService, private fb: FormBuilder) {
@@ -58,6 +62,8 @@ export class AdminProductenComponent implements OnInit {
   openCreate(): void {
     this.editingId = null;
     this.form.reset({ isActive: true });
+    this.imagePreviewUrl = null;
+    this.uploadError = false;
     this.showForm = true;
     this.saveError = false;
   }
@@ -65,6 +71,8 @@ export class AdminProductenComponent implements OnInit {
   openEdit(product: Product): void {
     this.editingId = product.id;
     this.form.patchValue(product);
+    this.imagePreviewUrl = product.imageUrl || null;
+    this.uploadError = false;
     this.showForm = true;
     this.saveError = false;
   }
@@ -74,8 +82,46 @@ export class AdminProductenComponent implements OnInit {
     this.editingId = null;
   }
 
+  // Wordt aangeroepen zodra de admin een bestand kiest in de bestandskiezer.
+  // Uploadt meteen naar de backend en zet de teruggekregen URL in het (verborgen) imageUrl-veld.
+  onFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    if (!file) return;
+
+    const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+    if (!allowedTypes.includes(file.type)) {
+      this.uploadError = true;
+      input.value = '';
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      this.uploadError = true;
+      input.value = '';
+      return;
+    }
+
+    this.uploadError = false;
+    this.uploadingImage = true;
+    this.imagePreviewUrl = URL.createObjectURL(file);
+
+    this.api.uploadProductImage(file).subscribe({
+      next: ({ url }) => {
+        this.form.patchValue({ imageUrl: url });
+        this.form.get('imageUrl')?.markAsTouched();
+        this.uploadingImage = false;
+      },
+      error: () => {
+        this.uploadingImage = false;
+        this.uploadError = true;
+      },
+    });
+
+    input.value = '';
+  }
+
   save(): void {
-    if (this.form.invalid) {
+    if (this.form.invalid || this.uploadingImage) {
       this.form.markAllAsTouched();
       return;
     }

@@ -1,15 +1,6 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
-
-export interface Service {
-  id: number;
-  name: string;
-  description: string;
-  price: number;
-  duration: number;
-  isActive: boolean;
-}
 
 export interface Product {
   id: number;
@@ -22,17 +13,50 @@ export interface Product {
   isActive: boolean;
 }
 
-export interface Appointment {
+export interface CartItem {
   id: number;
-  clientName: string;
-  clientEmail: string;
-  clientPhone: string;
-  appointmentDate: string;
-  status: 'pending' | 'confirmed' | 'cancelled';
-  notes: string;
-  location: string;
+  product: Product;
+  quantity: number;
+}
+
+export interface Cart {
+  id: number;
+  cartToken: string;
+  items: CartItem[];
   createdAt: string;
-  service: Service;
+  updatedAt: string;
+}
+
+export type OrderStatus = 'pending' | 'paid' | 'shipped' | 'completed' | 'cancelled';
+
+export interface OrderItem {
+  id: number;
+  product: Product;
+  quantity: number;
+  price: number;
+}
+
+export interface Order {
+  id: number;
+  customerName: string;
+  customerEmail: string;
+  customerPhone?: string;
+  street: string;
+  postalCode: string;
+  city: string;
+  status: OrderStatus;
+  totalPrice: number;
+  items: OrderItem[];
+  createdAt: string;
+}
+
+export interface CreateOrderData {
+  customerName: string;
+  customerEmail: string;
+  customerPhone?: string;
+  street: string;
+  postalCode: string;
+  city: string;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -41,26 +65,8 @@ export class ApiService {
 
   constructor(private http: HttpClient) {}
 
-  // ── Services (publiek) ──────────────────────────────────────────────
-  getServices(): Observable<Service[]> {
-    return this.http.get<Service[]>(`${this.baseUrl}/services`);
-  }
-
-  // ── Services (admin) ────────────────────────────────────────────────
-  getServicesAdmin(): Observable<Service[]> {
-    return this.http.get<Service[]>(`${this.baseUrl}/services/admin`);
-  }
-
-  createService(data: Partial<Service>): Observable<Service> {
-    return this.http.post<Service>(`${this.baseUrl}/services`, data);
-  }
-
-  updateService(id: number, data: Partial<Service>): Observable<Service> {
-    return this.http.put<Service>(`${this.baseUrl}/services/${id}`, data);
-  }
-
-  deleteService(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.baseUrl}/services/${id}`);
+  private cartHeaders(cartToken: string): HttpHeaders {
+    return new HttpHeaders({ 'x-cart-token': cartToken });
   }
 
   // ── Products (publiek) ──────────────────────────────────────────────
@@ -71,6 +77,13 @@ export class ApiService {
   // ── Products (admin) ────────────────────────────────────────────────
   getProductsAdmin(): Observable<Product[]> {
     return this.http.get<Product[]>(`${this.baseUrl}/products/admin`);
+  }
+
+  // Uploadt een productafbeelding naar de backend en geeft de bereikbare URL terug
+  uploadProductImage(file: File): Observable<{ url: string }> {
+    const formData = new FormData();
+    formData.append('file', file);
+    return this.http.post<{ url: string }>(`${this.baseUrl}/products/upload`, formData);
   }
 
   createProduct(data: Partial<Product>): Observable<Product> {
@@ -85,17 +98,59 @@ export class ApiService {
     return this.http.delete<void>(`${this.baseUrl}/products/${id}`);
   }
 
-  // ── Appointments (admin) ────────────────────────────────────────────
-  getAllAppointments(): Observable<Appointment[]> {
-    return this.http.get<Appointment[]>(`${this.baseUrl}/appointments`);
+  // ── Winkelmand (publiek, via x-cart-token header) ───────────────────
+  getCart(cartToken: string): Observable<Cart> {
+    return this.http.get<Cart>(`${this.baseUrl}/cart`, { headers: this.cartHeaders(cartToken) });
   }
 
-  updateAppointment(id: number, data: Partial<Appointment>): Observable<Appointment> {
-    return this.http.put<Appointment>(`${this.baseUrl}/appointments/${id}`, data);
+  addCartItem(cartToken: string, productId: number, quantity: number): Observable<Cart> {
+    return this.http.post<Cart>(
+      `${this.baseUrl}/cart/items`,
+      { productId, quantity },
+      { headers: this.cartHeaders(cartToken) },
+    );
   }
 
-  deleteAppointment(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.baseUrl}/appointments/${id}`);
+  updateCartItem(cartToken: string, itemId: number, quantity: number): Observable<Cart> {
+    return this.http.put<Cart>(
+      `${this.baseUrl}/cart/items/${itemId}`,
+      { quantity },
+      { headers: this.cartHeaders(cartToken) },
+    );
+  }
+
+  removeCartItem(cartToken: string, itemId: number): Observable<Cart> {
+    return this.http.delete<Cart>(`${this.baseUrl}/cart/items/${itemId}`, { headers: this.cartHeaders(cartToken) });
+  }
+
+  clearCart(cartToken: string): Observable<void> {
+    return this.http.delete<void>(`${this.baseUrl}/cart`, { headers: this.cartHeaders(cartToken) });
+  }
+
+  // ── Bestellingen ─────────────────────────────────────────────────────
+  createOrder(cartToken: string, data: CreateOrderData): Observable<Order> {
+    return this.http.post<Order>(`${this.baseUrl}/orders`, data, { headers: this.cartHeaders(cartToken) });
+  }
+
+  getMyOrders(email: string): Observable<Order[]> {
+    return this.http.get<Order[]>(`${this.baseUrl}/orders/my`, { params: { email } });
+  }
+
+  getOrder(id: number): Observable<Order> {
+    return this.http.get<Order>(`${this.baseUrl}/orders/${id}`);
+  }
+
+  // ── Bestellingen (admin) ─────────────────────────────────────────────
+  getAllOrders(): Observable<Order[]> {
+    return this.http.get<Order[]>(`${this.baseUrl}/orders`);
+  }
+
+  updateOrderStatus(id: number, status: OrderStatus): Observable<Order> {
+    return this.http.put<Order>(`${this.baseUrl}/orders/${id}/status`, { status });
+  }
+
+  deleteOrder(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.baseUrl}/orders/${id}`);
   }
 
   // ── Contact ─────────────────────────────────────────────────────────

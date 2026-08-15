@@ -4,11 +4,13 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { Product } from './products/product.entity';
-import { Service } from './services/service.entity';
-import { Appointment } from './appointments/appointment.entity';
-import { ServicesModule } from './services/service.module';
+import { Cart } from './cart/cart.entity';
+import { CartItem } from './cart/cart-item.entity';
+import { Order } from './orders/order.entity';
+import { OrderItem } from './orders/order-item.entity';
 import { ProductsModule } from './products/product.module';
-import { AppointmentsModule } from './appointments/appointment.module';
+import { CartModule } from './cart/cart.module';
+import { OrdersModule } from './orders/order.module';
 import { AuthModule } from './auth/auth.module';
 import { ContactModule } from './contact/contact.module';
 
@@ -31,7 +33,7 @@ import { ContactModule } from './contact/contact.module';
         username: 'sa',
         password: configService.get<string>('DB_PASSWORD'),
         database: configService.get<string>('DB_NAME'),
-        entities: [Product, Service, Appointment],
+        entities: [Product, Cart, CartItem, Order, OrderItem],
         synchronize: true,        // automatisch tabellen aanmaken
         retryAttempts: 10,       // probeer 10 keer opnieuw
         retryDelay: 3000,        // wacht 3 seconden tussen pogingen
@@ -42,9 +44,9 @@ import { ContactModule } from './contact/contact.module';
       }),
     }),
     AuthModule,
-    ServicesModule,
     ProductsModule,
-    AppointmentsModule,
+    CartModule,
+    OrdersModule,
     ContactModule,
   ],
   controllers: [AppController],

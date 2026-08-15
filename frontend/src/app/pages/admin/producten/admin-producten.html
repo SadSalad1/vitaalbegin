@@ -57,12 +57,27 @@
           </div>
 
           <div class="form-group">
-            <label>Afbeelding URL *</label>
-            <input formControlName="imageUrl" type="url" placeholder="https://..."
-              [class.is-invalid]="f['imageUrl'].invalid && f['imageUrl'].touched" />
-            @if (f['imageUrl'].invalid && f['imageUrl'].touched) {
-              <span class="field-error">Afbeelding URL is verplicht.</span>
+            <label>Productafbeelding *</label>
+
+            @if (imagePreviewUrl) {
+              <img [src]="imagePreviewUrl" alt="Voorbeeld productafbeelding"
+                style="display:block; max-width:160px; max-height:160px; object-fit:cover; border-radius:8px; margin-bottom:8px;">
             }
+
+            <input type="file" accept="image/jpeg,image/png,image/webp" (change)="onFileSelected($event)" />
+
+            @if (uploadingImage) {
+              <span class="field-error" style="color:inherit;">Bezig met uploaden...</span>
+            }
+            @if (uploadError) {
+              <span class="field-error">Ongeldige afbeelding (enkel JPG, PNG of WEBP, max. 5MB).</span>
+            }
+            @if (f['imageUrl'].invalid && f['imageUrl'].touched && !uploadingImage) {
+              <span class="field-error">Kies een productafbeelding.</span>
+            }
+
+            <!-- Verborgen veld: wordt automatisch gevuld na een succesvolle upload -->
+            <input formControlName="imageUrl" type="hidden" />
           </div>
 
           <div class="form-row">
@@ -93,7 +108,7 @@
           </div>
 
           <div class="form-actions">
-            <button type="submit" class="btn btn--primary" [disabled]="saving">
+            <button type="submit" class="btn btn--primary" [disabled]="saving || uploadingImage">
               {{ saving ? 'Opslaan...' : (editingId ? 'Wijzigingen opslaan' : 'Product aanmaken') }}
             </button>
             <button type="button" class="btn btn--outline" (click)="closeForm()">Annuleren</button>

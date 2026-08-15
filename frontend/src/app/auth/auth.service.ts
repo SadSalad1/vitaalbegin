@@ -28,6 +28,12 @@ export class AuthService {
     this.auth0.loginWithRedirect();
   }
 
+  signup(): void {
+    this.auth0.loginWithRedirect({
+      authorizationParams: { screen_hint: 'signup' },
+    });
+  }
+
   logout(): void {
     this.auth0.logout({
       logoutParams: { returnTo: window.location.origin },

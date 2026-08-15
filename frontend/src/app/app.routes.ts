@@ -24,16 +24,6 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/login/login').then(m => m.LoginComponent),
   },
   {
-    path: 'boeken',
-    loadComponent: () => import('./pages/boeken/boeken').then(m => m.BoekenComponent),
-    canActivate: [authGuard],
-  },
-  {
-    path: 'mijn-afspraken',
-    loadComponent: () => import('./pages/mijn-afspraken/afspraken').then(m => m.AfsprakenComponent),
-    canActivate: [authGuard],
-  },
-  {
     path: 'mijn-bestellingen',
     loadComponent: () => import('./pages/mijn-bestellingen/bestellingen').then(m => m.BestellingenComponent),
     canActivate: [authGuard],
@@ -43,16 +33,8 @@ export const routes: Routes = [
     canActivate: [adminGuard],
     children: [
       {
-        path: 'diensten',
-        loadComponent: () => import('./pages/admin/diensten/admin-diensten').then(m => m.AdminDienstenComponent),
-      },
-      {
         path: 'producten',
         loadComponent: () => import('./pages/admin/producten/admin-producten').then(m => m.AdminProductenComponent),
-      },
-      {
-        path: 'afspraken',
-        loadComponent: () => import('./pages/admin/afspraken/admin-afspraken').then(m => m.AdminAfsprakenComponent),
       },
       {
         path: 'gebruikers',

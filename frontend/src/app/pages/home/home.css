@@ -2,7 +2,7 @@
 .hero {
   position: relative;
   min-height: 90vh;
-  background: url('https://vitaalbegin.be/wp-content/uploads/2025/11/mama-edited-768x1024.jpg') center/cover no-repeat;
+  background: url('/images/WhatsApp-Image-2026-05-05-at-17.10.59.jpeg') center/cover no-repeat;
   display: flex;
   align-items: center;
 }
