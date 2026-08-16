@@ -115,25 +115,41 @@
       <div class="divider"></div>
       <p class="section__subtitle">Kwalitatieve producten voor borstvoeding en babyverzorging.</p>
     </div>
-    <div class="grid-4">
-      @for (product of products; track product.id) {
-        <div class="card product-card">
-          <div class="product-card__image">
-            @if (product.imageUrl) {
-              <img [src]="product.imageUrl" [alt]="product.name">
-            } @else {
-              <div class="product-card__placeholder">
-                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                  <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>
-                </svg>
-              </div>
-            }
-          </div>
-          <div class="product-card__body">
-            <h3>{{ product.name }}</h3>
-            <p class="product-card__price">€ {{ product.price }}</p>
-          </div>
-        </div>
+    <div class="product-carousel">
+      @if (showArrows) {
+        <button type="button" class="carousel-arrow carousel-arrow--prev" (click)="prev()" aria-label="Vorige producten">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+          </svg>
+        </button>
+      }
+      <div class="grid-4">
+        @for (product of visibleProducts; track product.id) {
+          <a [routerLink]="['/webshop']" [queryParams]="{ product: product.id }" class="card product-card">
+            <div class="product-card__image">
+              @if (product.imageUrl) {
+                <img [src]="product.imageUrl" [alt]="product.name">
+              } @else {
+                <div class="product-card__placeholder">
+                  <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>
+                  </svg>
+                </div>
+              }
+            </div>
+            <div class="product-card__body">
+              <h3>{{ product.name }}</h3>
+              <p class="product-card__price">€ {{ product.price }}</p>
+            </div>
+          </a>
+        }
+      </div>
+      @if (showArrows) {
+        <button type="button" class="carousel-arrow carousel-arrow--next" (click)="next()" aria-label="Volgende producten">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+          </svg>
+        </button>
       }
     </div>
     <div class="section__cta">

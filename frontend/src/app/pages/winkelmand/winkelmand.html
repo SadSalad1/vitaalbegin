@@ -1,0 +1,85 @@
+<div class="page-header">
+  <div class="container">
+    <h1>Winkelmand</h1>
+    <p>Controleer je bestelling voor je afrekent.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+
+    @if (errorMessage) {
+      <div class="alert alert--error">{{ errorMessage }}</div>
+    }
+
+    @if (cart.cart$ | async; as currentCart) {
+      @if (!currentCart.items || currentCart.items.length === 0) {
+        <div class="empty-state">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z"/>
+          </svg>
+          <p>Je winkelmand is leeg.</p>
+          <a routerLink="/webshop" class="btn btn--primary">Naar de webshop</a>
+        </div>
+      } @else {
+        <div class="cart-layout">
+          <div class="cart-items">
+            @for (item of currentCart.items; track item.id) {
+              <div class="cart-item">
+                <div class="cart-item__image">
+                  @if (item.product.imageUrl) {
+                    <img [src]="item.product.imageUrl" [alt]="item.product.name">
+                  } @else {
+                    <div class="cart-item__placeholder"></div>
+                  }
+                </div>
+                <div class="cart-item__body">
+                  <h3>{{ item.product.name }}</h3>
+                  <span class="cart-item__price">€ {{ item.product.price | number:'1.2-2' }} / stuk</span>
+                </div>
+                <div class="cart-item__qty">
+                  <button
+                    class="qty-btn"
+                    [disabled]="busyItemId === item.id"
+                    (click)="decrease(item)"
+                    aria-label="Aantal verminderen">−</button>
+                  <span class="qty-value">{{ item.quantity }}</span>
+                  <button
+                    class="qty-btn"
+                    [disabled]="busyItemId === item.id"
+                    (click)="increase(item)"
+                    aria-label="Aantal verhogen">+</button>
+                </div>
+                <div class="cart-item__total">€ {{ (item.product.price * item.quantity) | number:'1.2-2' }}</div>
+                <button
+                  class="cart-item__remove"
+                  [disabled]="busyItemId === item.id"
+                  (click)="remove(item)"
+                  aria-label="Verwijderen uit winkelmand">
+                  ✕
+                </button>
+              </div>
+            }
+          </div>
+
+          <aside class="cart-summary">
+            <h2>Overzicht</h2>
+            <div class="cart-summary__row">
+              <span>Subtotaal</span>
+              <span>€ {{ subtotal(currentCart.items) | number:'1.2-2' }}</span>
+            </div>
+            <p class="cart-summary__hint">Verzendkosten worden bij het afronden van je bestelling berekend.</p>
+            <a routerLink="/checkout" class="btn btn--primary btn--full">Afrekenen</a>
+            <a routerLink="/webshop" class="cart-summary__continue">← Verder winkelen</a>
+          </aside>
+        </div>
+      }
+    } @else {
+      <div class="loading-state">
+        <div class="spinner"></div>
+        <p>Winkelmand wordt geladen…</p>
+      </div>
+    }
+
+  </div>
+</section>

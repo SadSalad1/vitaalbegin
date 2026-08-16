@@ -1,0 +1,16 @@
+import { Module } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { Category } from './category.entity';
+import { Product } from '../products/product.entity';
+import { CategoriesController } from './categories.controller';
+import { CategoriesService } from './categories.service';
+
+@Module({
+  // Product wordt hier ook geregistreerd omdat CategoriesService bij hernoemen/verwijderen
+  // de products-tabel moet kunnen bijwerken/controleren (geen foreign key, zie category.entity.ts).
+  imports: [TypeOrmModule.forFeature([Category, Product])],
+  controllers: [CategoriesController],
+  providers: [CategoriesService],
+  exports: [CategoriesService],
+})
+export class CategoriesModule {}

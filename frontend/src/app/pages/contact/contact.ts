@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
-import { ApiService } from '../../services/api.service';
+import { ContactService } from '../../services/contact.service';
 
 @Component({
   selector: 'app-contact',
@@ -15,7 +15,7 @@ export class ContactComponent {
   success = false;
   error = false;
 
-  constructor(private api: ApiService) {}
+  constructor(private contactService: ContactService) {}
 
   onSubmit(form: NgForm): void {
     if (form.invalid) return;
@@ -24,7 +24,7 @@ export class ContactComponent {
     this.success = false;
     this.error = false;
 
-    this.api.sendContact(this.model).subscribe({
+    this.contactService.sendContact(this.model).subscribe({
       next: () => {
         this.success = true;
         this.sending = false;

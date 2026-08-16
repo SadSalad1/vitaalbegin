@@ -1,34 +1,45 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
+import { OrderService } from '../../services/order.service';
+import { Order, OrderStatus } from '../../models/order.model';
+
+const STATUS_LABELS: Record<OrderStatus, string> = {
+  pending: 'In behandeling',
+  paid: 'Betaald',
+  shipped: 'Verzonden',
+  completed: 'Afgehandeld',
+  cancelled: 'Geannuleerd',
+};
 
 @Component({
   selector: 'app-bestellingen',
   standalone: true,
-  template: `
-    <div class="page-header">
-      <div class="container">
-        <h1>Mijn bestellingen</h1>
-        <p>Een overzicht van al jouw aankopen in de webshop.</p>
-      </div>
-    </div>
-    <section class="section">
-      <div class="container" style="text-align:center; color: var(--text-muted)">
-        <p>Je hebt nog geen bestellingen geplaatst.</p>
-      </div>
-    </section>
-  `,
-  styles: [`
-    .page-header {
-      background: var(--primary);
-      padding: 4rem 0 3rem;
-      text-align: center;
-    }
-    .page-header h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: 3rem;
-      color: #fff;
-      margin-bottom: 0.75rem;
-    }
-    .page-header p { font-size: 1.1rem; color: rgba(255,255,255,0.75); }
-  `],
+  imports: [CommonModule, RouterLink],
+  templateUrl: './bestellingen.html',
+  styleUrl: './bestellingen.css',
 })
-export class BestellingenComponent {}
+export class BestellingenComponent implements OnInit {
+  orders: Order[] = [];
+  loading = true;
+  error = false;
+
+  constructor(private orderService: OrderService) {}
+
+  ngOnInit(): void {
+    this.orderService.getMyOrders().subscribe({
+      next: (data) => {
+        this.orders = data;
+        this.loading = false;
+      },
+      error: () => {
+        this.error = true;
+        this.loading = false;
+      },
+    });
+  }
+
+  statusLabel(status: OrderStatus): string {
+    return STATUS_LABELS[status] ?? status;
+  }
+}

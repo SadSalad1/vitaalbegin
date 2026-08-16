@@ -1,0 +1,20 @@
+<div class="faq-accordion">
+  @for (item of items; track item.vraag; let i = $index) {
+    <div class="faq-item" [class.faq-item--open]="isOpen(i)">
+      <button
+        type="button"
+        class="faq-item__question"
+        (click)="toggle(i)"
+        [attr.aria-expanded]="isOpen(i)"
+      >
+        <span>{{ item.vraag }}</span>
+        <span class="faq-item__icon" aria-hidden="true">+</span>
+      </button>
+      @if (isOpen(i)) {
+        <div class="faq-item__answer">
+          <p>{{ item.antwoord }}</p>
+        </div>
+      }
+    </div>
+  }
+</div>

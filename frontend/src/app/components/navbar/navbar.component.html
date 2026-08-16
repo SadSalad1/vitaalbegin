@@ -13,21 +13,34 @@
     <!-- Desktop links -->
     <ul class="navbar__links">
       <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a></li>
-      <li><a routerLink="/diensten" routerLinkActive="active">Diensten</a></li>
+
+      <!-- Diensten: klikbaar naar het overzicht, submenu verschijnt bij hovering -->
+      <li class="nav-dropdown nav-dropdown--hover">
+        <a routerLink="/diensten" routerLinkActive="active" class="nav-dropdown__link" (click)="blurLink($event)">
+          Diensten <span class="caret">▾</span>
+        </a>
+        <ul class="nav-dropdown__menu">
+          <li><a routerLink="/vroedvrouw" routerLinkActive="active" (click)="blurLink($event)">Vroedvrouw</a></li>
+          <li><a routerLink="/acupunctuur" routerLinkActive="active" (click)="blurLink($event)">Acupunctuur</a></li>
+        </ul>
+      </li>
+
       <li><a routerLink="/webshop" routerLinkActive="active">Webshop</a></li>
       <li><a routerLink="/contact" routerLinkActive="active">Contact</a></li>
 
       @if (auth.isLoggedIn$ | async) {
         @if (auth.isAdmin$ | async) {
-          <!-- Admin dropdown -->
-          <li class="admin-dropdown" [class.open]="adminMenuOpen">
-            <button class="admin-dropdown__toggle" (click)="toggleAdminMenu($event)">
+          <!-- Admin dropdown (blijft klik-gestuurd, "Beheer" is zelf geen pagina) -->
+          <li class="nav-dropdown" [class.open]="adminMenuOpen">
+            <button class="nav-dropdown__toggle" (click)="toggleAdminMenu($event)">
               Beheer <span class="caret">▾</span>
             </button>
             @if (adminMenuOpen) {
-              <ul class="admin-dropdown__menu">
+              <ul class="nav-dropdown__menu">
                 <li><a routerLink="/admin/producten" (click)="closeMenu()">Producten</a></li>
+                <li><a routerLink="/admin/bestellingen" (click)="closeMenu()">Bestellingen</a></li>
                 <li><a routerLink="/admin/gebruikers" (click)="closeMenu()">Gebruikers</a></li>
+                <li><a routerLink="/admin/contact" (click)="closeMenu()">Contactformulieren</a></li>
               </ul>
             }
           </li>
@@ -40,10 +53,21 @@
 
     <!-- Desktop auth -->
     <div class="navbar__auth">
+      <a class="navbar__cart" routerLink="/winkelmand" routerLinkActive="active" (click)="closeMenu()" aria-label="Winkelmand">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z"/>
+        </svg>
+        @if ((cart.itemCount$ | async); as count) {
+          @if (count > 0) {
+            <span class="navbar__cart-badge">{{ count }}</span>
+          }
+        }
+      </a>
       @if (auth.isLoggedIn$ | async) {
         <button class="btn btn--outline" (click)="auth.logout()">Uitloggen</button>
       } @else {
-        <a routerLink="/login" class="btn btn--primary" (click)="closeMenu()">Inloggen</a>
+        <button class="btn btn--primary" (click)="auth.login()">Inloggen</button>
+        <button class="navbar__signup" (click)="auth.signup()">Registreren</button>
       }
     </div>
 
@@ -60,21 +84,37 @@
   @if (menuOpen) {
     <div class="navbar__mobile">
       <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="closeMenu()">Home</a>
-      <a routerLink="/diensten" routerLinkActive="active" (click)="closeMenu()">Diensten</a>
+
+      <span class="mobile-section-label">Diensten</span>
+      <a routerLink="/diensten" routerLinkActive="active" (click)="closeMenu()">— Overzicht</a>
+      <a routerLink="/vroedvrouw" routerLinkActive="active" (click)="closeMenu()">— Vroedvrouw</a>
+      <a routerLink="/acupunctuur" routerLinkActive="active" (click)="closeMenu()">— Acupunctuur</a>
+
       <a routerLink="/webshop" routerLinkActive="active" (click)="closeMenu()">Webshop</a>
       <a routerLink="/contact" routerLinkActive="active" (click)="closeMenu()">Contact</a>
+      <a routerLink="/winkelmand" routerLinkActive="active" (click)="closeMenu()">
+        Winkelmand
+        @if ((cart.itemCount$ | async); as count) {
+          @if (count > 0) {
+            <span class="mobile-cart-badge">{{ count }}</span>
+          }
+        }
+      </a>
 
       @if (auth.isLoggedIn$ | async) {
         @if (auth.isAdmin$ | async) {
           <span class="mobile-section-label">Beheer</span>
           <a routerLink="/admin/producten" routerLinkActive="active" (click)="closeMenu()">— Producten</a>
+          <a routerLink="/admin/bestellingen" routerLinkActive="active" (click)="closeMenu()">— Bestellingen</a>
           <a routerLink="/admin/gebruikers" routerLinkActive="active" (click)="closeMenu()">— Gebruikers</a>
+          <a routerLink="/admin/contact" routerLinkActive="active" (click)="closeMenu()">— Contactformulieren</a>
         } @else {
           <a routerLink="/mijn-bestellingen" routerLinkActive="active" (click)="closeMenu()">Mijn bestellingen</a>
         }
         <button (click)="auth.logout(); closeMenu()">Uitloggen</button>
       } @else {
-        <a routerLink="/login" class="mobile-login" (click)="closeMenu()">Inloggen</a>
+        <button class="mobile-login" (click)="auth.login(); closeMenu()">Inloggen</button>
+        <button class="mobile-signup" (click)="auth.signup(); closeMenu()">Nieuw account aanmaken</button>
       }
     </div>
   }

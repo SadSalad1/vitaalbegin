@@ -1,0 +1,177 @@
+<div class="page-header">
+  <div class="container">
+    <h1>Afrekenen</h1>
+    <p>Vul je gegevens in om je bestelling af te ronden.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+
+    @if (success) {
+      <div class="confirmation">
+        <div class="confirmation__icon">✓</div>
+        <h2>Bedankt voor je bestelling!</h2>
+        @if (placedOrder) {
+          <p>
+            Bestelling <strong>#{{ placedOrder.id }}</strong> ter waarde van
+            <strong>€ {{ placedOrder.totalPrice | number:'1.2-2' }}</strong> werd geplaatst.
+            Je ontvangt een bevestiging op {{ placedOrder.customerEmail }}.
+          </p>
+        }
+        <div class="confirmation__actions">
+          <a routerLink="/mijn-bestellingen" class="btn btn--primary">Mijn bestellingen</a>
+          <a routerLink="/webshop" class="btn btn--outline">Verder winkelen</a>
+        </div>
+      </div>
+    } @else if (!cartLoaded) {
+      <div class="loading-state">
+        <div class="spinner"></div>
+        <p>Winkelmand wordt geladen…</p>
+      </div>
+    } @else if (cartEmpty) {
+      <div class="empty-state">
+        <p>Je winkelmand is leeg, er is dus niets om af te rekenen.</p>
+        <a routerLink="/webshop" class="btn btn--primary">Naar de webshop</a>
+      </div>
+    } @else {
+      <div class="checkout-layout">
+
+        <div class="checkout-form-wrap">
+          <h2>Jouw gegevens</h2>
+
+          @if (errorMessage) {
+            <div class="alert alert--error">{{ errorMessage }}</div>
+          }
+
+          <form #checkoutForm="ngForm" (ngSubmit)="onSubmit(checkoutForm)" novalidate>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="customerName">Naam *</label>
+                <input
+                  id="customerName"
+                  name="customerName"
+                  type="text"
+                  [(ngModel)]="model.customerName"
+                  required
+                  #customerName="ngModel"
+                  [class.is-invalid]="customerName.invalid && customerName.touched"
+                  placeholder="Voor- en achternaam"
+                />
+                @if (customerName.invalid && customerName.touched) {
+                  <span class="field-error">Naam is verplicht.</span>
+                }
+              </div>
+
+              <div class="form-group">
+                <label for="customerEmail">E-mailadres *</label>
+                <input
+                  id="customerEmail"
+                  name="customerEmail"
+                  type="email"
+                  [(ngModel)]="model.customerEmail"
+                  required
+                  email
+                  #customerEmail="ngModel"
+                  [class.is-invalid]="customerEmail.invalid && customerEmail.touched"
+                  placeholder="jouw@email.be"
+                />
+                @if (customerEmail.errors?.['required'] && customerEmail.touched) {
+                  <span class="field-error">E-mailadres is verplicht.</span>
+                }
+                @if (customerEmail.errors?.['email'] && customerEmail.touched) {
+                  <span class="field-error">Voer een geldig e-mailadres in.</span>
+                }
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="customerPhone">Telefoonnummer <span class="optional">(optioneel)</span></label>
+              <input
+                id="customerPhone"
+                name="customerPhone"
+                type="tel"
+                [(ngModel)]="model.customerPhone"
+                placeholder="+32 4xx xx xx xx"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="street">Straat en huisnummer *</label>
+              <input
+                id="street"
+                name="street"
+                type="text"
+                [(ngModel)]="model.street"
+                required
+                #street="ngModel"
+                [class.is-invalid]="street.invalid && street.touched"
+                placeholder="Boerenkrijglaan 56"
+              />
+              @if (street.invalid && street.touched) {
+                <span class="field-error">Straat en huisnummer zijn verplicht.</span>
+              }
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="postalCode">Postcode *</label>
+                <input
+                  id="postalCode"
+                  name="postalCode"
+                  type="text"
+                  [(ngModel)]="model.postalCode"
+                  required
+                  #postalCode="ngModel"
+                  [class.is-invalid]="postalCode.invalid && postalCode.touched"
+                  placeholder="2260"
+                />
+                @if (postalCode.invalid && postalCode.touched) {
+                  <span class="field-error">Postcode is verplicht.</span>
+                }
+              </div>
+
+              <div class="form-group">
+                <label for="city">Gemeente *</label>
+                <input
+                  id="city"
+                  name="city"
+                  type="text"
+                  [(ngModel)]="model.city"
+                  required
+                  #city="ngModel"
+                  [class.is-invalid]="city.invalid && city.touched"
+                  placeholder="Westerlo"
+                />
+                @if (city.invalid && city.touched) {
+                  <span class="field-error">Gemeente is verplicht.</span>
+                }
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn--primary" [disabled]="submitting">
+              @if (submitting) {
+                Bezig met bestellen...
+              } @else {
+                Bestelling plaatsen
+              }
+            </button>
+
+          </form>
+        </div>
+
+        <aside class="checkout-summary">
+          <h2>Overzicht</h2>
+          <div class="checkout-summary__row">
+            <span>{{ itemCount }} {{ itemCount === 1 ? 'artikel' : 'artikelen' }}</span>
+            <span>€ {{ subtotal | number:'1.2-2' }}</span>
+          </div>
+          <a routerLink="/winkelmand" class="checkout-summary__edit">← Winkelmand aanpassen</a>
+        </aside>
+
+      </div>
+    }
+
+  </div>
+</section>

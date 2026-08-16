@@ -1,0 +1,150 @@
+<div class="page-header">
+  <div class="container">
+    <h1>Bestellingen beheren</h1>
+    <p>Overzicht van alle bestellingen uit de webshop.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+
+    <div class="table-header">
+      <h2>Alle bestellingen <span class="badge">{{ orders.length }}</span></h2>
+    </div>
+
+    @if (statusError) {
+      <div class="alert alert--error">{{ statusError }}</div>
+    }
+
+    @if (loading) {
+      <div class="loading">Laden...</div>
+    } @else if (error) {
+      <div class="alert alert--error">Kon bestellingen niet laden. Controleer je adminrechten.</div>
+    } @else if (orders.length === 0) {
+      <div class="empty">Er zijn nog geen bestellingen geplaatst.</div>
+    } @else {
+      <div class="table-toolbar">
+        <input
+          class="table-search"
+          type="search"
+          placeholder="Zoek op klant, e-mail of bestelnummer..."
+          [(ngModel)]="searchTerm"
+          name="searchTerm" />
+        <span class="table-toolbar__count">{{ filteredOrders.length }} van {{ orders.length }}</span>
+        @if (hasActiveFilters) {
+          <button type="button" class="table-toolbar__reset" (click)="resetFilters()">Filters wissen</button>
+        }
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th></th>
+              <th class="is-sortable" (click)="setSort('id')">Bestelling <span class="th-sort-icon">{{ sortIconFor('id') }}</span></th>
+              <th class="is-sortable" (click)="setSort('customer')">Klant <span class="th-sort-icon">{{ sortIconFor('customer') }}</span></th>
+              <th class="is-sortable" (click)="setSort('date')">Datum <span class="th-sort-icon">{{ sortIconFor('date') }}</span></th>
+              <th class="is-sortable" (click)="setSort('items')">Artikelen <span class="th-sort-icon">{{ sortIconFor('items') }}</span></th>
+              <th class="is-sortable" (click)="setSort('status')">Status <span class="th-sort-icon">{{ sortIconFor('status') }}</span></th>
+              <th class="is-sortable" (click)="setSort('total')">Totaal <span class="th-sort-icon">{{ sortIconFor('total') }}</span></th>
+              <th>Acties</th>
+            </tr>
+            <tr class="filter-row">
+              <th></th>
+              <th></th>
+              <th></th>
+              <th></th>
+              <th></th>
+              <th>
+                <select class="filter-select" [(ngModel)]="filterStatus" name="filterStatus">
+                  <option value="">Alle</option>
+                  @for (option of statusOptions; track option.value) {
+                    <option [value]="option.value">{{ option.label }}</option>
+                  }
+                </select>
+              </th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            @if (filteredOrders.length === 0) {
+              <tr><td colspan="8" class="empty">Geen bestellingen gevonden voor deze zoekopdracht/filters.</td></tr>
+            }
+            @for (order of filteredOrders; track order.id) {
+              <tr>
+                <td class="td-expand">
+                  <button class="btn-icon" (click)="toggleExpand(order.id)" [title]="expandedId === order.id ? 'Inklappen' : 'Details tonen'">
+                    {{ expandedId === order.id ? '▾' : '▸' }}
+                  </button>
+                </td>
+                <td class="td-name">#{{ order.id }}</td>
+                <td>
+                  <div>{{ order.customerName }}</div>
+                  <div class="td-sub">{{ order.customerEmail }}</div>
+                </td>
+                <td>{{ order.createdAt | date:'dd/MM/yyyy' }}</td>
+                <td>{{ order.items.length }}</td>
+                <td>
+                  <select
+                    class="status-select status-select--{{ order.status }}"
+                    [ngModel]="order.status"
+                    (ngModelChange)="onStatusChange(order, $event)"
+                    [disabled]="statusUpdatingId === order.id">
+                    @for (option of statusOptions; track option.value) {
+                      <option [value]="option.value">{{ option.label }}</option>
+                    }
+                  </select>
+                </td>
+                <td class="td-total">€ {{ order.totalPrice | number:'1.2-2' }}</td>
+                <td class="td-actions">
+                  @if (deleteConfirmId === order.id) {
+                    <span class="delete-confirm">
+                      Zeker?
+                      <button class="btn-text btn-text--danger" (click)="doDelete(order.id)">Ja</button>
+                      <button class="btn-text" (click)="cancelDelete()">Nee</button>
+                    </span>
+                  } @else {
+                    <button class="btn-icon btn-icon--delete" (click)="confirmDelete(order.id)" title="Verwijderen">🗑</button>
+                  }
+                </td>
+              </tr>
+              @if (expandedId === order.id) {
+                <tr class="detail-row">
+                  <td></td>
+                  <td colspan="7">
+                    <div class="detail-panel">
+                      <div class="detail-block">
+                        <h3>Leveradres</h3>
+                        <p>
+                          {{ order.street }}, {{ order.postalCode }} {{ order.city }}
+                          @if (order.customerPhone) {
+                            <br>Tel: {{ order.customerPhone }}
+                          }
+                        </p>
+                      </div>
+                      <div class="detail-block">
+                        <h3>Artikelen</h3>
+                        <table class="items-table">
+                          <tbody>
+                            @for (item of order.items; track item.id) {
+                              <tr>
+                                <td class="items-qty">{{ item.quantity }}×</td>
+                                <td>{{ item.product.name }}</td>
+                                <td class="items-price">€ {{ (item.price * item.quantity) | number:'1.2-2' }}</td>
+                              </tr>
+                            }
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              }
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+
+  </div>
+</section>

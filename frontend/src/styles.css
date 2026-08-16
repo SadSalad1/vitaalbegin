@@ -87,6 +87,11 @@ button {
   margin: 0 auto;
 }
 
+.section__cta {
+  text-align: center;
+  margin-top: 2.5rem;
+}
+
 /* Buttons */
 .btn {
   display: inline-block;
@@ -194,4 +199,458 @@ button {
 
 .divider--left {
   margin-left: 0;
+}
+
+/* ============================================================
+   Diensten-stijlen: gedeeld door /diensten, /vroedvrouw en
+   /acupunctuur (page-header, dienst-highlight, services-grid,
+   locaties, ...). Staat globaal zodat elke dienstenpagina er
+   hetzelfde uitziet zonder CSS te dupliceren per pagina.
+   ============================================================ */
+.page-header {
+  background: var(--primary);
+  padding: 4rem 0 3rem;
+  text-align: center;
+}
+
+.page-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  color: #fff;
+  margin-bottom: 0.75rem;
+}
+
+.page-header p {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* Intro dienst blokken */
+.diensten-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.dienst-highlight {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 1.5rem;
+  padding: 2rem;
+  background: var(--white);
+  border-radius: 8px;
+  box-shadow: 0 2px 12px var(--shadow);
+  border-left: 4px solid var(--accent);
+}
+
+.dienst-highlight__photo {
+  grid-column: 1 / -1;
+  height: 540px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.dienst-highlight__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Portretfoto: laat het gezicht + hoofd volledig zien i.p.v. centreren */
+.dienst-highlight__photo--face img {
+  object-position: 50% 40%;
+}
+
+/* Behandelfoto: laat de patiënt op de tafel mee in beeld komen */
+.dienst-highlight__photo--action img {
+  object-position: 50% 50%;
+}
+
+.dienst-highlight__icon {
+  width: 64px;
+  height: 64px;
+  background: var(--background-alt);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.dienst-highlight h2 {
+  font-size: 1.6rem;
+  margin-bottom: 0.75rem;
+}
+
+.dienst-highlight p {
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+
+.dienst-highlight__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.dienst-highlight__list li {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  padding-left: 1.25rem;
+  position: relative;
+}
+
+.dienst-highlight__list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-dark);
+}
+
+/* Actielink onderaan een dienst-highlight blok (bv. "Meer info & tarieven") */
+.dienst-highlight__cta {
+  margin-top: 0.5rem;
+}
+
+/* Services grid */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.service-item {
+  background: var(--white);
+  border-radius: 8px;
+  padding: 1.75rem;
+  box-shadow: 0 2px 12px var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.service-item__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.service-item__header h3 {
+  font-size: 1.2rem;
+}
+
+.service-item__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.service-item__price {
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 1.1rem;
+}
+
+.service-item__desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  flex: 1;
+}
+
+.service-item .btn {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 0.6rem 1.5rem;
+  font-size: 0.875rem;
+}
+
+/* Tarieven: meestal maar 2 kaarten. Met de gewone services-grid
+   (auto-fill) blijven die dan links uitgelijnd i.p.v. gecentreerd omdat
+   de grid ruimte reserveert voor een 3e kolom. Deze modifier-klasse zet
+   de kaarten in plaats daarvan als een gecentreerde flex-groep. */
+.tarieven-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.tarieven-grid .service-item {
+  flex: 0 1 320px;
+}
+
+/* States */
+.loading-state,
+.error-state,
+.empty-state {
+  text-align: center;
+  padding: 4rem 0;
+  color: var(--text-muted);
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 1rem;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Locaties */
+.locaties {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.locatie-card {
+  background: var(--white);
+  border-radius: 8px;
+  padding: 2rem;
+  box-shadow: 0 2px 12px var(--shadow);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.locatie-card__photo {
+  width: 100%;
+  height: 280px;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 0.25rem;
+}
+
+.locatie-card__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.locatie-card svg {
+  color: var(--primary);
+}
+
+.locatie-card h3 {
+  font-size: 1.3rem;
+}
+
+.locatie-card p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.locatie-card p.locatie-card__address {
+  font-family: 'Lato', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.01em;
+  color: var(--white);
+  background: var(--primary);
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  line-height: 1.4;
+}
+
+.locatie-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+@media (max-width: 700px) {
+  .dienst-highlight {
+    grid-template-columns: 1fr;
+  }
+
+  .dienst-highlight__photo {
+    height: 320px;
+  }
+
+  .locaties {
+    grid-template-columns: 1fr;
+  }
+
+  .page-header h1 {
+    font-size: 2rem;
+  }
+}
+
+/* ============================================================
+   Herbruikbare tabel-toolbar: globale zoekbalk + per-kolom filters
+   + sorteerbare kolomkoppen. Gebruikt door elke admin-tabel
+   (producten, bestellingen, contact, ...) zodat dit niet per
+   pagina opnieuw gestyled moet worden.
+   ============================================================ */
+.table-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.table-search {
+  flex: 1 1 260px;
+  min-width: 200px;
+  padding: 0.6rem 0.9rem;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-family: 'Lato', sans-serif;
+  color: var(--text);
+  background: #fff;
+}
+.table-search:focus { outline: none; border-color: var(--primary); }
+
+.table-toolbar__count {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.table-toolbar__reset {
+  background: none;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 0.45rem 0.8rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.table-toolbar__reset:hover { border-color: var(--primary); color: var(--primary); }
+
+/* Klikbare kolomkop */
+th.is-sortable {
+  cursor: pointer;
+  user-select: none;
+}
+th.is-sortable:hover { color: var(--primary); }
+th.is-sortable .th-sort-icon {
+  display: inline-block;
+  width: 0.9em;
+  margin-left: 0.3em;
+  font-size: 0.75em;
+  color: var(--primary);
+}
+
+/* Filterrij onder de kolomkoppen */
+tr.filter-row { background: var(--background); }
+tr.filter-row th {
+  padding: 0.4rem 0.75rem;
+  text-transform: none;
+  letter-spacing: normal;
+  font-weight: 400;
+}
+.filter-input,
+.filter-select {
+  width: 100%;
+  padding: 0.35rem 0.5rem;
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-family: 'Lato', sans-serif;
+  color: var(--text);
+  background: #fff;
+}
+.filter-input:focus, .filter-select:focus { outline: none; border-color: var(--primary); }
+
+/* ============================================================
+   Herbruikbare popup/modal: donker, semi-transparant overlay over de hele pagina met
+   een wit kaartje gecentreerd erbovenop. De pagina erachter blijft zichtbaar (enkel
+   gedimd) i.p.v. dat de inhoud bovenaan de pagina verschijnt. Gebruikt door o.a. het
+   product-formulier + categorieënbeheer (admin-producten) en de productdetailpopup
+   op de webshop-pagina — hier globaal zodat elke nieuwe popup dit kan hergebruiken
+   i.p.v. de stijl telkens opnieuw te schrijven.
+   ============================================================ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(44, 26, 26, 0.55);
+  display: flex;
+  align-items: safe center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  overflow-y: auto;
+  z-index: 1000;
+  animation: modal-overlay-in 0.15s ease-out;
+}
+
+.modal-content {
+  width: 100%;
+  max-width: 640px;
+  animation: modal-content-in 0.15s ease-out;
+}
+
+.modal-card {
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 12px 40px rgba(44, 26, 26, 0.25);
+}
+.modal-card h2 {
+  font-family: 'Playfair Display', serif;
+  color: var(--primary);
+  font-size: 1.4rem;
+  margin-bottom: 1.5rem;
+}
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.modal-header h2 { margin-bottom: 0; }
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  line-height: 1;
+  color: var(--text-muted);
+  padding: 0.3rem 0.5rem;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+.modal-close:hover { color: var(--primary); background: var(--background-alt); }
+
+@keyframes modal-overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes modal-content-in {
+  from { opacity: 0; transform: translateY(-10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 640px) {
+  .modal-overlay { padding: 1rem 0.75rem; }
 }

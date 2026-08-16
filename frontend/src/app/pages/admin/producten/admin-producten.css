@@ -11,20 +11,9 @@
 }
 .page-header p { font-size: 1rem; color: rgba(255,255,255,0.75); }
 
-.admin-form-card {
-  background: #fff;
-  border: 1.5px solid var(--border);
-  border-radius: 12px;
-  padding: 2rem;
-  margin-bottom: 2rem;
-  box-shadow: 0 2px 12px var(--shadow);
-}
-.admin-form-card h2 {
-  font-family: 'Playfair Display', serif;
-  color: var(--primary);
-  font-size: 1.4rem;
-  margin-bottom: 1.5rem;
-}
+/* .modal-overlay/.modal-content/.modal-card/.modal-header/.modal-close (popup-formulier)
+   staan nu globaal in styles.css, zodat de webshop-productdetailpopup dezelfde stijl kan
+   hergebruiken i.p.v. die hier te dupliceren. */
 
 .form-row {
   display: grid;
@@ -79,6 +68,8 @@ input.is-invalid, select.is-invalid, textarea.is-invalid { border-color: #c0392b
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
   margin-bottom: 1rem;
 }
 .table-header h2 {
@@ -86,6 +77,44 @@ input.is-invalid, select.is-invalid, textarea.is-invalid { border-color: #c0392b
   font-size: 1.4rem;
   color: var(--primary);
 }
+.table-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Categorieën-beheerpopup (hergebruikt de globale .modal-overlay/.modal-content/.modal-card) */
+.category-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  max-height: 40vh;
+  overflow-y: auto;
+}
+.category-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.8rem;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+}
+.category-row__name {
+  flex: 1;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+.category-row__input {
+  flex: 1;
+  padding: 0.4rem 0.6rem;
+  font-size: 0.85rem;
+}
+.category-add-form {
+  display: flex;
+  gap: 0.75rem;
+}
+.category-add-form__input { flex: 1; }
 .badge {
   display: inline-block;
   background: var(--background-alt);

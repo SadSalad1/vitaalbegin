@@ -133,11 +133,6 @@
   color: var(--primary-dark);
 }
 
-.section__cta {
-  text-align: center;
-  margin-top: 2.5rem;
-}
-
 /* ── ABOUT ───────────────────────────────────────────── */
 .about {
   display: grid;
@@ -214,9 +209,45 @@
   margin-top: 0.25rem;
 }
 
+/* ── PRODUCT CAROUSEL ────────────────────────────────── */
+.product-carousel {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.product-carousel .grid-4 {
+  flex: 1;
+  min-width: 0;
+}
+
+.carousel-arrow {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--white);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.carousel-arrow:hover {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
 /* ── PRODUCT CARDS ───────────────────────────────────── */
 .product-card {
-  cursor: default;
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
 }
 
 .product-card__image {
@@ -361,5 +392,14 @@
 
   .about__stats {
     gap: 1.25rem;
+  }
+
+  .product-carousel {
+    gap: 0.5rem;
+  }
+
+  .carousel-arrow {
+    width: 36px;
+    height: 36px;
   }
 }

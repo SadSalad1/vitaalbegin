@@ -19,8 +19,9 @@ export class OrdersService {
   ) {}
 
   // Maakt een bestelling aan op basis van de inhoud van de winkelmand en leegt nadien de mand.
-  // auth0UserId is enkel gezet als de klant ingelogd was bij het plaatsen van de bestelling.
-  async createFromCart(cartToken: string, data: CreateOrderDto, auth0UserId?: string): Promise<Order> {
+  // auth0UserId is verplicht: de controller staat dit endpoint enkel toe voor ingelogde klanten
+  // (JwtAuthGuard) — gasten kunnen wel winkelen, maar niet meer effectief afrekenen.
+  async createFromCart(cartToken: string, data: CreateOrderDto, auth0UserId: string): Promise<Order> {
     if (!cartToken) {
       throw new BadRequestException('Header "x-cart-token" is verplicht.');
     }
@@ -51,16 +52,14 @@ export class OrdersService {
     const savedOrder = await this.orderRepository.save(order);
     await this.cartService.clear(cartToken);
 
-    // Ingelogde klant: profiel bijwerken met de adresgegevens van deze bestelling, zodat het
-    // checkout-formulier de volgende keer vooraf ingevuld kan worden.
-    if (auth0UserId) {
-      await this.profileService.upsertFromOrder(auth0UserId, {
-        phone: data.customerPhone,
-        street: data.street,
-        postalCode: data.postalCode,
-        city: data.city,
-      });
-    }
+    // Profiel bijwerken met de adresgegevens van deze bestelling, zodat het checkout-formulier
+    // de volgende keer vooraf ingevuld kan worden voor deze (verplicht ingelogde) klant.
+    await this.profileService.upsertFromOrder(auth0UserId, {
+      phone: data.customerPhone,
+      street: data.street,
+      postalCode: data.postalCode,
+      city: data.city,
+    });
 
     return savedOrder;
   }

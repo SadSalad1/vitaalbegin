@@ -9,24 +9,48 @@
 <section class="section">
   <div class="container">
 
-    <!-- Category filter -->
-    @if (!loading && !error && categories.length > 1) {
-      <div class="category-filter">
-        <button
-          class="filter-btn"
-          [class.active]="selectedCategory === 'all'"
-          (click)="filterByCategory('all')">
-          Alle producten
-        </button>
-        @for (cat of categories; track cat) {
-          <button
-            class="filter-btn"
-            [class.active]="selectedCategory === cat"
-            (click)="filterByCategory(cat)">
-            {{ cat }}
-          </button>
+    <!-- Zoeken, filteren op categorie/voorraad en sorteren -->
+    @if (!loading && !error && products.length > 0) {
+      <div class="table-toolbar shop-toolbar">
+        <input
+          class="table-search"
+          type="search"
+          placeholder="Zoek op naam, omschrijving of categorie..."
+          [(ngModel)]="searchTerm"
+          name="searchTerm" />
+
+        @if (categories.length > 0) {
+          <select class="filter-select shop-toolbar__category" [(ngModel)]="selectedCategory" name="selectedCategory">
+            <option value="all">Alle categorieën</option>
+            @for (cat of categories; track cat.id) {
+              <option [value]="cat.name">{{ cat.name }}</option>
+            }
+          </select>
+        }
+
+        <select class="filter-select shop-toolbar__sort" [(ngModel)]="sortOption" name="sortOption">
+          <option value="default">Sorteer op...</option>
+          <option value="name-asc">Naam (A-Z)</option>
+          <option value="name-desc">Naam (Z-A)</option>
+          <option value="price-asc">Prijs (laag - hoog)</option>
+          <option value="price-desc">Prijs (hoog - laag)</option>
+        </select>
+
+        <label class="shop-toolbar__checkbox">
+          <input type="checkbox" [(ngModel)]="onlyInStock" name="onlyInStock" />
+          Enkel op voorraad
+        </label>
+
+        <span class="table-toolbar__count">{{ filteredProducts.length }} van {{ products.length }}</span>
+
+        @if (hasActiveFilters) {
+          <button type="button" class="table-toolbar__reset" (click)="resetFilters()">Filters wissen</button>
         }
       </div>
+    }
+
+    @if (cartError) {
+      <div class="alert alert--error">{{ cartError }}</div>
     }
 
     @if (loading) {
@@ -44,12 +68,15 @@
       </div>
     } @else if (filteredProducts.length === 0) {
       <div class="empty-state">
-        <p>Geen producten gevonden in deze categorie.</p>
+        <p>Geen producten gevonden voor deze zoekopdracht/filters.</p>
+        @if (hasActiveFilters) {
+          <button type="button" class="table-toolbar__reset" (click)="resetFilters()">Filters wissen</button>
+        }
       </div>
     } @else {
       <div class="products-grid">
         @for (product of filteredProducts; track product.id) {
-          <div class="product-card card">
+          <div class="product-card card" (click)="openProductDetail(product)">
             <div class="product-card__image">
               @if (product.imageUrl) {
                 <img [src]="product.imageUrl" [alt]="product.name">
@@ -76,14 +103,82 @@
                 <span class="product-card__price">€ {{ product.price | number:'1.2-2' }}</span>
                 <button
                   class="btn btn--primary"
-                  [disabled]="product.stock === 0"
-                  [class.btn--disabled]="product.stock === 0">
-                  {{ product.stock === 0 ? 'Uitverkocht' : 'Toevoegen' }}
+                  [class.btn--added]="addedProductId === product.id"
+                  [disabled]="product.stock === 0 || addingProductId === product.id"
+                  [class.btn--disabled]="product.stock === 0"
+                  (click)="$event.stopPropagation(); addToCart(product)">
+                  @if (product.stock === 0) {
+                    Uitverkocht
+                  } @else if (addingProductId === product.id) {
+                    Bezig…
+                  } @else if (addedProductId === product.id) {
+                    Toegevoegd ✓
+                  } @else {
+                    Toevoegen
+                  }
                 </button>
               </div>
             </div>
           </div>
         }
+      </div>
+    }
+
+    <!-- Productdetailpopup: volledige, niet-afgekapte info + vanuit hier ook toevoegen aan de winkelmand -->
+    @if (selectedProduct) {
+      <div class="modal-overlay" (click)="closeProductDetail()">
+        <div class="modal-card modal-content product-detail-modal" (click)="$event.stopPropagation()">
+          <div class="modal-header">
+            <h2>{{ selectedProduct.name }}</h2>
+            <button type="button" class="modal-close" (click)="closeProductDetail()" aria-label="Sluiten">✕</button>
+          </div>
+
+          <div class="product-detail">
+            <div class="product-card__image product-detail__image">
+              @if (selectedProduct.imageUrl) {
+                <img [src]="selectedProduct.imageUrl" [alt]="selectedProduct.name">
+              } @else {
+                <div class="product-card__placeholder">
+                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                    <rect x="3" y="3" width="18" height="18" rx="2"/>
+                    <circle cx="8.5" cy="8.5" r="1.5"/>
+                    <path d="M21 15l-5-5L5 21"/>
+                  </svg>
+                </div>
+              }
+              @if (selectedProduct.stock === 0) {
+                <span class="product-card__badge product-card__badge--sold-out">Uitverkocht</span>
+              } @else if (selectedProduct.stock <= 5) {
+                <span class="product-card__badge product-card__badge--low">Nog {{ selectedProduct.stock }} over</span>
+              }
+            </div>
+
+            <div class="product-detail__body">
+              <span class="product-card__category">{{ selectedProduct.category }}</span>
+              <p class="product-detail__desc">{{ selectedProduct.description }}</p>
+
+              <div class="product-detail__footer">
+                <span class="product-card__price">€ {{ selectedProduct.price | number:'1.2-2' }}</span>
+                <button
+                  class="btn btn--primary"
+                  [class.btn--added]="addedProductId === selectedProduct.id"
+                  [disabled]="selectedProduct.stock === 0 || addingProductId === selectedProduct.id"
+                  [class.btn--disabled]="selectedProduct.stock === 0"
+                  (click)="addToCart(selectedProduct)">
+                  @if (selectedProduct.stock === 0) {
+                    Uitverkocht
+                  } @else if (addingProductId === selectedProduct.id) {
+                    Bezig…
+                  } @else if (addedProductId === selectedProduct.id) {
+                    Toegevoegd ✓
+                  } @else {
+                    Toevoegen aan winkelmand
+                  }
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     }
 

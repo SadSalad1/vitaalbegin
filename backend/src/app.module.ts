@@ -9,12 +9,15 @@ import { CartItem } from './cart/cart-item.entity';
 import { Order } from './orders/order.entity';
 import { OrderItem } from './orders/order-item.entity';
 import { CustomerProfile } from './profile/customer-profile.entity';
+import { ContactMessage } from './contact/contact-message.entity';
+import { Category } from './categories/category.entity';
 import { ProductsModule } from './products/product.module';
 import { CartModule } from './cart/cart.module';
 import { OrdersModule } from './orders/order.module';
 import { AuthModule } from './auth/auth.module';
 import { ContactModule } from './contact/contact.module';
 import { ProfileModule } from './profile/profile.module';
+import { CategoriesModule } from './categories/categories.module';
 
 
 @Module({
@@ -35,7 +38,7 @@ import { ProfileModule } from './profile/profile.module';
         username: 'sa',
         password: configService.get<string>('DB_PASSWORD'),
         database: configService.get<string>('DB_NAME'),
-        entities: [Product, Cart, CartItem, Order, OrderItem, CustomerProfile],
+        entities: [Product, Cart, CartItem, Order, OrderItem, CustomerProfile, ContactMessage, Category],
         synchronize: true,        // automatisch tabellen aanmaken
         retryAttempts: 10,       // probeer 10 keer opnieuw
         retryDelay: 3000,        // wacht 3 seconden tussen pogingen
@@ -51,6 +54,7 @@ import { ProfileModule } from './profile/profile.module';
     OrdersModule,
     ContactModule,
     ProfileModule,
+    CategoriesModule,
   ],
   controllers: [AppController],
   providers: [AppService],

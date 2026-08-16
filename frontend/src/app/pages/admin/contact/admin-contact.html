@@ -1,0 +1,120 @@
+<div class="page-header">
+  <div class="container">
+    <h1>Contactformulieren</h1>
+    <p>Overzicht van alle berichten die via het contactformulier binnenkwamen.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+
+    <div class="table-header">
+      <h2>
+        Alle berichten <span class="badge">{{ messages.length }}</span>
+        @if (unreadCount > 0) {
+          <span class="badge badge--unread">{{ unreadCount }} ongelezen</span>
+        }
+      </h2>
+    </div>
+
+    @if (loading) {
+      <div class="loading">Laden...</div>
+    } @else if (error) {
+      <div class="alert alert--error">Kon berichten niet laden. Controleer je adminrechten.</div>
+    } @else if (messages.length === 0) {
+      <div class="empty">Er zijn nog geen contactformulieren ontvangen.</div>
+    } @else {
+      <div class="table-toolbar">
+        <input
+          class="table-search"
+          type="search"
+          placeholder="Zoek op naam, e-mail, telefoon of bericht..."
+          [(ngModel)]="searchTerm"
+          name="searchTerm" />
+        <span class="table-toolbar__count">{{ filteredMessages.length }} van {{ messages.length }}</span>
+        @if (hasActiveFilters) {
+          <button type="button" class="table-toolbar__reset" (click)="resetFilters()">Filters wissen</button>
+        }
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th></th>
+              <th class="is-sortable" (click)="setSort('naam')">Naam <span class="th-sort-icon">{{ sortIconFor('naam') }}</span></th>
+              <th class="is-sortable" (click)="setSort('email')">E-mail <span class="th-sort-icon">{{ sortIconFor('email') }}</span></th>
+              <th>Telefoon</th>
+              <th class="is-sortable" (click)="setSort('datum')">Datum <span class="th-sort-icon">{{ sortIconFor('datum') }}</span></th>
+              <th class="is-sortable" (click)="setSort('status')">Status <span class="th-sort-icon">{{ sortIconFor('status') }}</span></th>
+              <th>Acties</th>
+            </tr>
+            <tr class="filter-row">
+              <th></th>
+              <th></th>
+              <th></th>
+              <th></th>
+              <th></th>
+              <th>
+                <select class="filter-select" [(ngModel)]="filterStatus" name="filterStatus">
+                  <option value="">Alle</option>
+                  <option value="nieuw">Nieuw</option>
+                  <option value="gelezen">Gelezen</option>
+                </select>
+              </th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            @if (filteredMessages.length === 0) {
+              <tr><td colspan="7" class="empty">Geen berichten gevonden voor deze zoekopdracht/filters.</td></tr>
+            }
+            @for (message of filteredMessages; track message.id) {
+              <tr [class.rij--ongelezen]="!message.gelezen">
+                <td class="td-expand">
+                  <button class="btn-icon" (click)="toggleExpand(message)" [title]="expandedId === message.id ? 'Inklappen' : 'Bericht tonen'">
+                    {{ expandedId === message.id ? '▾' : '▸' }}
+                  </button>
+                </td>
+                <td class="td-name">{{ message.naam }}</td>
+                <td><a href="mailto:{{ message.email }}">{{ message.email }}</a></td>
+                <td>{{ message.telefoon || '—' }}</td>
+                <td>{{ message.createdAt | date:'dd/MM/yyyy HH:mm' }}</td>
+                <td>
+                  @if (message.gelezen) {
+                    <span class="status-badge status-badge--gelezen">Gelezen</span>
+                  } @else {
+                    <span class="status-badge status-badge--nieuw">Nieuw</span>
+                  }
+                </td>
+                <td class="td-actions">
+                  @if (deleteConfirmId === message.id) {
+                    <span class="delete-confirm">
+                      Zeker?
+                      <button class="btn-text btn-text--danger" (click)="doDelete(message.id)">Ja</button>
+                      <button class="btn-text" (click)="cancelDelete()">Nee</button>
+                    </span>
+                  } @else {
+                    <button class="btn-icon btn-icon--delete" (click)="confirmDelete(message.id)" title="Verwijderen">🗑</button>
+                  }
+                </td>
+              </tr>
+              @if (expandedId === message.id) {
+                <tr class="detail-row">
+                  <td></td>
+                  <td colspan="6">
+                    <div class="detail-panel">
+                      <h3>Bericht</h3>
+                      <p>{{ message.bericht }}</p>
+                    </div>
+                  </td>
+                </tr>
+              }
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+
+  </div>
+</section>
