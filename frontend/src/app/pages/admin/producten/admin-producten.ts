@@ -1,6 +1,6 @@
 import { Component, HostListener, OnInit } from '@angular/core';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators, FormsModule } from '@angular/forms';
-import { DecimalPipe } from '@angular/common';
+import { DecimalPipe, NgClass } from '@angular/common';
 import { ProductService } from '../../../services/product.service';
 import { Product } from '../../../models/product.model';
 import { CategoryService } from '../../../services/category.service';
@@ -12,9 +12,8 @@ type ProductColumn = 'name' | 'category' | 'price' | 'stock' | 'status';
 @Component({
   selector: 'app-admin-producten',
   standalone: true,
-  imports: [ReactiveFormsModule, FormsModule, DecimalPipe],
+  imports: [ReactiveFormsModule, FormsModule, DecimalPipe, NgClass],
   templateUrl: './admin-producten.html',
-  styleUrl: './admin-producten.css',
 })
 export class AdminProductenComponent implements OnInit {
   products: Product[] = [];

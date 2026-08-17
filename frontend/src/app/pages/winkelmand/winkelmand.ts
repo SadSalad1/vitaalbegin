@@ -9,7 +9,6 @@ import { CartItem } from '../../models/cart.model';
   standalone: true,
   imports: [CommonModule, RouterLink],
   templateUrl: './winkelmand.html',
-  styleUrl: './winkelmand.css',
 })
 export class WinkelmandComponent {
   // Id van het cart-item dat op dit moment aangepast/verwijderd wordt (voor een kleine

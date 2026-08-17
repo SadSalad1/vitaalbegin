@@ -9,17 +9,17 @@
   <div class="container">
 
     @if (success) {
-      <div class="confirmation">
-        <div class="confirmation__icon">✓</div>
-        <h2>Bedankt voor je bestelling!</h2>
+      <div class="max-w-[520px] mx-auto text-center bg-white rounded-xl shadow-[0_2px_12px_var(--color-shadow)] py-12 px-8">
+        <div class="w-14 h-14 rounded-full bg-accent-dark text-white text-[1.6rem] flex items-center justify-center mx-auto mb-5">✓</div>
+        <h2 class="form-heading">Bedankt voor je bestelling!</h2>
         @if (placedOrder) {
-          <p>
+          <p class="text-text-muted leading-[1.6] mb-7">
             Bestelling <strong>#{{ placedOrder.id }}</strong> ter waarde van
             <strong>€ {{ placedOrder.totalPrice | number:'1.2-2' }}</strong> werd geplaatst.
             Je ontvangt een bevestiging op {{ placedOrder.customerEmail }}.
           </p>
         }
-        <div class="confirmation__actions">
+        <div class="flex gap-4 justify-center flex-wrap">
           <a routerLink="/mijn-bestellingen" class="btn btn--primary">Mijn bestellingen</a>
           <a routerLink="/webshop" class="btn btn--outline">Verder winkelen</a>
         </div>
@@ -35,10 +35,10 @@
         <a routerLink="/webshop" class="btn btn--primary">Naar de webshop</a>
       </div>
     } @else {
-      <div class="checkout-layout">
+      <div class="grid grid-cols-[1fr_300px] gap-12 items-start max-[820px]:grid-cols-1 max-[820px]:gap-8">
 
-        <div class="checkout-form-wrap">
-          <h2>Jouw gegevens</h2>
+        <div>
+          <h2 class="form-heading">Jouw gegevens</h2>
 
           @if (errorMessage) {
             <div class="alert alert--error">{{ errorMessage }}</div>
@@ -50,6 +50,7 @@
               <div class="form-group">
                 <label for="customerName">Naam *</label>
                 <input
+                  class="form-control"
                   id="customerName"
                   name="customerName"
                   type="text"
@@ -67,6 +68,7 @@
               <div class="form-group">
                 <label for="customerEmail">E-mailadres *</label>
                 <input
+                  class="form-control"
                   id="customerEmail"
                   name="customerEmail"
                   type="email"
@@ -89,6 +91,7 @@
             <div class="form-group">
               <label for="customerPhone">Telefoonnummer <span class="optional">(optioneel)</span></label>
               <input
+                class="form-control"
                 id="customerPhone"
                 name="customerPhone"
                 type="tel"
@@ -100,6 +103,7 @@
             <div class="form-group">
               <label for="street">Straat en huisnummer *</label>
               <input
+                class="form-control"
                 id="street"
                 name="street"
                 type="text"
@@ -118,6 +122,7 @@
               <div class="form-group">
                 <label for="postalCode">Postcode *</label>
                 <input
+                  class="form-control"
                   id="postalCode"
                   name="postalCode"
                   type="text"
@@ -135,6 +140,7 @@
               <div class="form-group">
                 <label for="city">Gemeente *</label>
                 <input
+                  class="form-control"
                   id="city"
                   name="city"
                   type="text"
@@ -150,7 +156,7 @@
               </div>
             </div>
 
-            <button type="submit" class="btn btn--primary" [disabled]="submitting">
+            <button type="submit" class="btn btn--primary mt-2 px-10 py-[0.85rem] text-base disabled:opacity-[0.65] disabled:cursor-not-allowed" [disabled]="submitting">
               @if (submitting) {
                 Bezig met bestellen...
               } @else {
@@ -161,13 +167,13 @@
           </form>
         </div>
 
-        <aside class="checkout-summary">
-          <h2>Overzicht</h2>
-          <div class="checkout-summary__row">
+        <aside class="bg-background-alt rounded-xl p-7 sticky top-[90px]">
+          <h2 class="font-display text-[1.4rem] text-primary mb-5">Overzicht</h2>
+          <div class="flex justify-between font-bold text-[1.05rem] text-text pb-4 border-b border-border mb-4">
             <span>{{ itemCount }} {{ itemCount === 1 ? 'artikel' : 'artikelen' }}</span>
             <span>€ {{ subtotal | number:'1.2-2' }}</span>
           </div>
-          <a routerLink="/winkelmand" class="checkout-summary__edit">← Winkelmand aanpassen</a>
+          <a routerLink="/winkelmand" class="block text-[0.85rem] font-bold text-text-muted transition-colors duration-200 hover:text-primary">← Winkelmand aanpassen</a>
         </aside>
 
       </div>

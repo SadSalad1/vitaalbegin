@@ -1,120 +1,155 @@
-<nav class="navbar" [class.scrolled]="scrolled">
-  <div class="navbar__inner">
+<nav
+  class="fixed top-0 left-0 right-0 z-[100] bg-background border-b border-border transition-shadow duration-300 [&.scrolled]:shadow-[0_2px_16px_var(--color-shadow)]"
+  [class.scrolled]="scrolled"
+>
+  <div class="max-w-[1100px] mx-auto px-6 h-[72px] flex items-center justify-between">
 
     <!-- Logo -->
-    <a class="navbar__logo" routerLink="/" (click)="closeMenu()">
-      <img src="/images/logo.jpg" alt="Vitaal Begin logo">
+    <a class="flex items-center gap-3 shrink-0" routerLink="/" (click)="closeMenu()">
+      <img class="h-[52px] w-[52px] rounded-full object-cover" src="/images/logo.jpg" alt="Vitaal Begin logo">
       <div>
-        <span class="navbar__logo-text">Vitaal Begin</span>
-        <span class="navbar__logo-sub">Acupunctuur &amp; Vroedvrouw</span>
+        <span class="font-display text-xl font-bold text-primary leading-[1.1]">Vitaal Begin</span>
+        <span class="block font-body text-[0.7rem] font-normal text-text-muted tracking-[0.05em] uppercase">Acupunctuur &amp; Vroedvrouw</span>
       </div>
     </a>
 
     <!-- Desktop links -->
-    <ul class="navbar__links">
-      <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a></li>
+    <ul class="hidden min-[821px]:flex items-center gap-1 list-none">
+      <li>
+        <a
+          class="block px-[0.85rem] py-2 text-[0.9rem] font-bold text-text rounded transition-colors duration-200 tracking-[0.02em] hover:text-primary hover:bg-background-alt [&.active]:text-primary [&.active]:bg-background-alt"
+          routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"
+        >Home</a>
+      </li>
 
       <!-- Diensten: klikbaar naar het overzicht, submenu verschijnt bij hovering -->
-      <li class="nav-dropdown nav-dropdown--hover">
-        <a routerLink="/diensten" routerLinkActive="active" class="nav-dropdown__link" (click)="blurLink($event)">
-          Diensten <span class="caret">▾</span>
+      <li class="group/diensten relative">
+        <a
+          class="flex items-center gap-[0.3rem] px-[0.85rem] py-2 text-[0.9rem] font-bold text-text rounded transition-colors duration-200 tracking-[0.02em] hover:text-primary hover:bg-background-alt [&.active]:text-primary [&.active]:bg-background-alt"
+          routerLink="/diensten" routerLinkActive="active" (click)="blurLink($event)"
+        >
+          Diensten
+          <span class="text-xs transition-transform duration-200 group-hover/diensten:rotate-180 group-focus-within/diensten:rotate-180">▾</span>
         </a>
-        <ul class="nav-dropdown__menu">
-          <li><a routerLink="/vroedvrouw" routerLinkActive="active" (click)="blurLink($event)">Vroedvrouw</a></li>
-          <li><a routerLink="/acupunctuur" routerLinkActive="active" (click)="blurLink($event)">Acupunctuur</a></li>
+        <!-- De ruimte tussen "Diensten" en het menu wordt overbrugd met padding-top (i.p.v. een losse
+             marge) zodat de hoverbare zone doorloopt en het menu niet meteen verdwijnt. -->
+        <ul
+          class="hidden group-hover/diensten:block group-focus-within/diensten:block absolute top-full left-1/2 -translate-x-1/2 pt-[calc(0.4rem+6px)] min-w-[180px] list-none z-[200]"
+        >
+          <li class="bg-white border border-border rounded-[10px] shadow-[0_8px_24px_var(--color-shadow)] py-[0.4rem] overflow-hidden">
+            <a class="block px-[1.1rem] py-[0.6rem] text-[0.9rem] font-semibold text-text transition-colors duration-150 hover:bg-background-alt hover:text-primary" routerLink="/vroedvrouw" routerLinkActive="active" (click)="blurLink($event)">Vroedvrouw</a>
+            <a class="block px-[1.1rem] py-[0.6rem] text-[0.9rem] font-semibold text-text transition-colors duration-150 hover:bg-background-alt hover:text-primary" routerLink="/acupunctuur" routerLinkActive="active" (click)="blurLink($event)">Acupunctuur</a>
+          </li>
         </ul>
       </li>
 
-      <li><a routerLink="/webshop" routerLinkActive="active">Webshop</a></li>
-      <li><a routerLink="/contact" routerLinkActive="active">Contact</a></li>
+      <li>
+        <a class="block px-[0.85rem] py-2 text-[0.9rem] font-bold text-text rounded transition-colors duration-200 tracking-[0.02em] hover:text-primary hover:bg-background-alt [&.active]:text-primary [&.active]:bg-background-alt" routerLink="/webshop" routerLinkActive="active">Webshop</a>
+      </li>
+      <li>
+        <a class="block px-[0.85rem] py-2 text-[0.9rem] font-bold text-text rounded transition-colors duration-200 tracking-[0.02em] hover:text-primary hover:bg-background-alt [&.active]:text-primary [&.active]:bg-background-alt" routerLink="/contact" routerLinkActive="active">Contact</a>
+      </li>
 
       @if (auth.isLoggedIn$ | async) {
         @if (auth.isAdmin$ | async) {
           <!-- Admin dropdown (blijft klik-gestuurd, "Beheer" is zelf geen pagina) -->
-          <li class="nav-dropdown" [class.open]="adminMenuOpen">
-            <button class="nav-dropdown__toggle" (click)="toggleAdminMenu($event)">
-              Beheer <span class="caret">▾</span>
+          <li class="group/beheer relative" [class.open]="adminMenuOpen">
+            <button
+              class="flex items-center gap-[0.3rem] px-[0.85rem] py-2 text-[0.9rem] font-bold text-text rounded transition-colors duration-200 tracking-[0.02em] bg-transparent border-none cursor-pointer hover:text-primary hover:bg-background-alt group-[.open]/beheer:text-primary group-[.open]/beheer:bg-background-alt"
+              (click)="toggleAdminMenu($event)"
+            >
+              Beheer
+              <span class="text-xs transition-transform duration-200 group-[.open]/beheer:rotate-180">▾</span>
             </button>
             @if (adminMenuOpen) {
-              <ul class="nav-dropdown__menu">
-                <li><a routerLink="/admin/producten" (click)="closeMenu()">Producten</a></li>
-                <li><a routerLink="/admin/bestellingen" (click)="closeMenu()">Bestellingen</a></li>
-                <li><a routerLink="/admin/gebruikers" (click)="closeMenu()">Gebruikers</a></li>
-                <li><a routerLink="/admin/contact" (click)="closeMenu()">Contactformulieren</a></li>
+              <ul class="absolute top-[calc(100%+6px)] left-1/2 -translate-x-1/2 min-w-[180px] list-none bg-white border border-border rounded-[10px] shadow-[0_8px_24px_var(--color-shadow)] py-[0.4rem] z-[200]">
+                <li><a class="block px-[1.1rem] py-[0.6rem] text-[0.9rem] font-semibold text-text transition-colors duration-150 hover:bg-background-alt hover:text-primary" routerLink="/admin/producten" (click)="closeMenu()">Producten</a></li>
+                <li><a class="block px-[1.1rem] py-[0.6rem] text-[0.9rem] font-semibold text-text transition-colors duration-150 hover:bg-background-alt hover:text-primary" routerLink="/admin/bestellingen" (click)="closeMenu()">Bestellingen</a></li>
+                <li><a class="block px-[1.1rem] py-[0.6rem] text-[0.9rem] font-semibold text-text transition-colors duration-150 hover:bg-background-alt hover:text-primary" routerLink="/admin/gebruikers" (click)="closeMenu()">Gebruikers</a></li>
+                <li><a class="block px-[1.1rem] py-[0.6rem] text-[0.9rem] font-semibold text-text transition-colors duration-150 hover:bg-background-alt hover:text-primary" routerLink="/admin/contact" (click)="closeMenu()">Contactformulieren</a></li>
               </ul>
             }
           </li>
         } @else {
           <!-- Gewone gebruiker -->
-          <li><a routerLink="/mijn-bestellingen" routerLinkActive="active">Mijn bestellingen</a></li>
+          <li><a class="block px-[0.85rem] py-2 text-[0.9rem] font-bold text-text rounded transition-colors duration-200 tracking-[0.02em] hover:text-primary hover:bg-background-alt [&.active]:text-primary [&.active]:bg-background-alt" routerLink="/mijn-bestellingen" routerLinkActive="active">Mijn bestellingen</a></li>
         }
       }
     </ul>
 
     <!-- Desktop auth -->
-    <div class="navbar__auth">
-      <a class="navbar__cart" routerLink="/winkelmand" routerLinkActive="active" (click)="closeMenu()" aria-label="Winkelmand">
+    <div class="hidden min-[821px]:flex items-center gap-2 shrink-0">
+      <a
+        class="relative flex items-center justify-center w-[38px] h-[38px] rounded-full text-text transition-colors duration-200 hover:text-primary hover:bg-background-alt [&.active]:text-primary [&.active]:bg-background-alt"
+        routerLink="/winkelmand" routerLinkActive="active" (click)="closeMenu()" aria-label="Winkelmand"
+      >
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
           <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z"/>
         </svg>
         @if ((cart.itemCount$ | async); as count) {
           @if (count > 0) {
-            <span class="navbar__cart-badge">{{ count }}</span>
+            <span class="absolute -top-0.5 -right-0.5 min-w-[17px] h-[17px] px-1 rounded-full bg-primary text-white text-[0.65rem] font-bold flex items-center justify-center leading-none">{{ count }}</span>
           }
         }
       </a>
       @if (auth.isLoggedIn$ | async) {
-        <button class="btn btn--outline" (click)="auth.logout()">Uitloggen</button>
+        <button class="btn btn--outline px-[1.1rem] py-[0.45rem] text-[0.875rem]" (click)="auth.logout()">Uitloggen</button>
       } @else {
-        <button class="btn btn--primary" (click)="auth.login()">Inloggen</button>
-        <button class="navbar__signup" (click)="auth.signup()">Registreren</button>
+        <button class="btn btn--primary px-[1.1rem] py-[0.45rem] text-[0.875rem]" (click)="auth.login()">Inloggen</button>
+        <button class="bg-transparent border-none px-2 py-[0.4rem] text-[0.8rem] font-bold text-text-muted transition-colors duration-200 hover:text-primary" (click)="auth.signup()">Registreren</button>
       }
     </div>
 
     <!-- Hamburger -->
-    <button class="navbar__hamburger" [class.open]="menuOpen" (click)="toggleMenu()" aria-label="Menu openen">
-      <span></span>
-      <span></span>
-      <span></span>
+    <button
+      class="hidden max-[820px]:flex flex-col justify-center gap-[5px] bg-transparent border-none p-[6px] cursor-pointer
+             [&.open>span:nth-child(1)]:translate-y-[7px] [&.open>span:nth-child(1)]:rotate-45
+             [&.open>span:nth-child(2)]:opacity-0
+             [&.open>span:nth-child(3)]:-translate-y-[7px] [&.open>span:nth-child(3)]:-rotate-45"
+      [class.open]="menuOpen" (click)="toggleMenu()" aria-label="Menu openen"
+    >
+      <span class="block w-6 h-0.5 bg-primary rounded-sm transition-all duration-300"></span>
+      <span class="block w-6 h-0.5 bg-primary rounded-sm transition-all duration-300"></span>
+      <span class="block w-6 h-0.5 bg-primary rounded-sm transition-all duration-300"></span>
     </button>
 
   </div>
 
   <!-- Mobile menu -->
   @if (menuOpen) {
-    <div class="navbar__mobile">
-      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="closeMenu()">Home</a>
+    <div class="hidden max-[820px]:flex flex-col gap-1 absolute top-[72px] left-0 right-0 bg-background border-b-2 border-border px-6 pt-4 pb-6 shadow-[0_8px_24px_var(--color-shadow)]">
+      <a class="block w-full text-left px-2 py-[0.65rem] text-base font-bold text-text border-b border-border last:border-b-0 hover:text-primary [&.active]:text-primary" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="closeMenu()">Home</a>
 
-      <span class="mobile-section-label">Diensten</span>
-      <a routerLink="/diensten" routerLinkActive="active" (click)="closeMenu()">— Overzicht</a>
-      <a routerLink="/vroedvrouw" routerLinkActive="active" (click)="closeMenu()">— Vroedvrouw</a>
-      <a routerLink="/acupunctuur" routerLinkActive="active" (click)="closeMenu()">— Acupunctuur</a>
+      <span class="block px-2 pt-[0.65rem] pb-[0.2rem] text-xs font-bold uppercase tracking-[0.08em] text-accent-dark border-b border-border">Diensten</span>
+      <a class="block w-full text-left px-2 py-[0.65rem] text-base font-bold text-text border-b border-border last:border-b-0 hover:text-primary [&.active]:text-primary" routerLink="/diensten" routerLinkActive="active" (click)="closeMenu()">— Overzicht</a>
+      <a class="block w-full text-left px-2 py-[0.65rem] text-base font-bold text-text border-b border-border last:border-b-0 hover:text-primary [&.active]:text-primary" routerLink="/vroedvrouw" routerLinkActive="active" (click)="closeMenu()">— Vroedvrouw</a>
+      <a class="block w-full text-left px-2 py-[0.65rem] text-base font-bold text-text border-b border-border last:border-b-0 hover:text-primary [&.active]:text-primary" routerLink="/acupunctuur" routerLinkActive="active" (click)="closeMenu()">— Acupunctuur</a>
 
-      <a routerLink="/webshop" routerLinkActive="active" (click)="closeMenu()">Webshop</a>
-      <a routerLink="/contact" routerLinkActive="active" (click)="closeMenu()">Contact</a>
-      <a routerLink="/winkelmand" routerLinkActive="active" (click)="closeMenu()">
+      <a class="block w-full text-left px-2 py-[0.65rem] text-base font-bold text-text border-b border-border last:border-b-0 hover:text-primary [&.active]:text-primary" routerLink="/webshop" routerLinkActive="active" (click)="closeMenu()">Webshop</a>
+      <a class="block w-full text-left px-2 py-[0.65rem] text-base font-bold text-text border-b border-border last:border-b-0 hover:text-primary [&.active]:text-primary" routerLink="/contact" routerLinkActive="active" (click)="closeMenu()">Contact</a>
+      <a class="block w-full text-left px-2 py-[0.65rem] text-base font-bold text-text border-b border-border last:border-b-0 hover:text-primary [&.active]:text-primary" routerLink="/winkelmand" routerLinkActive="active" (click)="closeMenu()">
         Winkelmand
         @if ((cart.itemCount$ | async); as count) {
           @if (count > 0) {
-            <span class="mobile-cart-badge">{{ count }}</span>
+            <span class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-[5px] ml-2 rounded-full bg-primary text-white text-[0.7rem] font-bold">{{ count }}</span>
           }
         }
       </a>
 
       @if (auth.isLoggedIn$ | async) {
         @if (auth.isAdmin$ | async) {
-          <span class="mobile-section-label">Beheer</span>
-          <a routerLink="/admin/producten" routerLinkActive="active" (click)="closeMenu()">— Producten</a>
-          <a routerLink="/admin/bestellingen" routerLinkActive="active" (click)="closeMenu()">— Bestellingen</a>
-          <a routerLink="/admin/gebruikers" routerLinkActive="active" (click)="closeMenu()">— Gebruikers</a>
-          <a routerLink="/admin/contact" routerLinkActive="active" (click)="closeMenu()">— Contactformulieren</a>
+          <span class="block px-2 pt-[0.65rem] pb-[0.2rem] text-xs font-bold uppercase tracking-[0.08em] text-accent-dark border-b border-border">Beheer</span>
+          <a class="block w-full text-left px-2 py-[0.65rem] text-base font-bold text-text border-b border-border last:border-b-0 hover:text-primary [&.active]:text-primary" routerLink="/admin/producten" routerLinkActive="active" (click)="closeMenu()">— Producten</a>
+          <a class="block w-full text-left px-2 py-[0.65rem] text-base font-bold text-text border-b border-border last:border-b-0 hover:text-primary [&.active]:text-primary" routerLink="/admin/bestellingen" routerLinkActive="active" (click)="closeMenu()">— Bestellingen</a>
+          <a class="block w-full text-left px-2 py-[0.65rem] text-base font-bold text-text border-b border-border last:border-b-0 hover:text-primary [&.active]:text-primary" routerLink="/admin/gebruikers" routerLinkActive="active" (click)="closeMenu()">— Gebruikers</a>
+          <a class="block w-full text-left px-2 py-[0.65rem] text-base font-bold text-text border-b border-border last:border-b-0 hover:text-primary [&.active]:text-primary" routerLink="/admin/contact" routerLinkActive="active" (click)="closeMenu()">— Contactformulieren</a>
         } @else {
-          <a routerLink="/mijn-bestellingen" routerLinkActive="active" (click)="closeMenu()">Mijn bestellingen</a>
+          <a class="block w-full text-left px-2 py-[0.65rem] text-base font-bold text-text border-b border-border last:border-b-0 hover:text-primary [&.active]:text-primary" routerLink="/mijn-bestellingen" routerLinkActive="active" (click)="closeMenu()">Mijn bestellingen</a>
         }
-        <button (click)="auth.logout(); closeMenu()">Uitloggen</button>
+        <button class="block w-full text-left px-2 py-[0.65rem] text-base font-bold text-text border-b border-border last:border-b-0 bg-transparent" (click)="auth.logout(); closeMenu()">Uitloggen</button>
       } @else {
-        <button class="mobile-login" (click)="auth.login(); closeMenu()">Inloggen</button>
-        <button class="mobile-signup" (click)="auth.signup(); closeMenu()">Nieuw account aanmaken</button>
+        <button class="block w-full text-left px-2 py-[0.65rem] text-base font-bold text-primary border-b border-border last:border-b-0 bg-transparent" (click)="auth.login(); closeMenu()">Inloggen</button>
+        <button class="block w-full text-left px-2 py-[0.65rem] text-[0.9rem] font-bold text-text-muted border-b border-border last:border-b-0 bg-transparent" (click)="auth.signup(); closeMenu()">Nieuw account aanmaken</button>
       }
     </div>
   }

@@ -1,4 +1,4 @@
-<div class="page-header">
+<div class="admin-page-header">
   <div class="container">
     <h1>Producten beheren</h1>
     <p>Overzicht en beheer van alle webshop producten.</p>
@@ -26,7 +26,7 @@
           <div class="form-row">
             <div class="form-group">
               <label>Naam *</label>
-              <input formControlName="name" type="text" placeholder="bv. Lansinoh HPA Lanoline"
+              <input class="form-control" formControlName="name" type="text" placeholder="bv. Lansinoh HPA Lanoline"
                 [class.is-invalid]="f['name'].invalid && f['name'].touched" />
               @if (f['name'].errors?.['required'] && f['name'].touched) {
                 <span class="field-error">Naam is verplicht.</span>
@@ -35,7 +35,7 @@
 
             <div class="form-group">
               <label>Categorie *</label>
-              <select formControlName="category" [class.is-invalid]="f['category'].invalid && f['category'].touched">
+              <select class="form-control" formControlName="category" [class.is-invalid]="f['category'].invalid && f['category'].touched">
                 <option value="">— Kies een categorie —</option>
                 @for (cat of categories; track cat.id) {
                   <option [value]="cat.name">{{ cat.name }}</option>
@@ -49,7 +49,7 @@
 
           <div class="form-group">
             <label>Beschrijving *</label>
-            <textarea formControlName="description" rows="4"
+            <textarea class="form-control" formControlName="description" rows="4"
               placeholder="Beschrijf het product..."
               [class.is-invalid]="f['description'].invalid && f['description'].touched"></textarea>
             @if (f['description'].errors?.['required'] && f['description'].touched) {
@@ -64,14 +64,13 @@
             <label>Productafbeelding *</label>
 
             @if (imagePreviewUrl) {
-              <img [src]="imagePreviewUrl" alt="Voorbeeld productafbeelding"
-                style="display:block; max-width:160px; max-height:160px; object-fit:cover; border-radius:8px; margin-bottom:8px;">
+              <img class="block max-w-[160px] max-h-[160px] object-cover rounded-lg mb-2" [src]="imagePreviewUrl" alt="Voorbeeld productafbeelding">
             }
 
             <input type="file" accept="image/jpeg,image/png,image/webp" (change)="onFileSelected($event)" />
 
             @if (uploadingImage) {
-              <span class="field-error" style="color:inherit;">Bezig met uploaden...</span>
+              <span class="field-error text-inherit">Bezig met uploaden...</span>
             }
             @if (uploadError) {
               <span class="field-error">Ongeldige afbeelding (enkel JPG, PNG of WEBP, max. 5MB).</span>
@@ -87,7 +86,7 @@
           <div class="form-row">
             <div class="form-group">
               <label>Prijs (€) *</label>
-              <input formControlName="price" type="number" step="0.01" min="0" placeholder="19.99"
+              <input class="form-control" formControlName="price" type="number" step="0.01" min="0" placeholder="19.99"
                 [class.is-invalid]="f['price'].invalid && f['price'].touched" />
               @if (f['price'].invalid && f['price'].touched) {
                 <span class="field-error">Verplicht, min. € 0.</span>
@@ -96,7 +95,7 @@
 
             <div class="form-group">
               <label>Stock *</label>
-              <input formControlName="stock" type="number" min="0" placeholder="10"
+              <input class="form-control" formControlName="stock" type="number" min="0" placeholder="10"
                 [class.is-invalid]="f['stock'].invalid && f['stock'].touched" />
               @if (f['stock'].invalid && f['stock'].touched) {
                 <span class="field-error">Verplicht, min. 0.</span>
@@ -104,14 +103,14 @@
             </div>
           </div>
 
-          <div class="form-group form-group--check">
-            <label class="checkbox-label">
-              <input formControlName="isActive" type="checkbox" />
+          <div class="form-group mb-5">
+            <label class="flex items-center gap-[0.6rem] text-[0.9rem] cursor-pointer">
+              <input class="w-4 h-4 cursor-pointer" formControlName="isActive" type="checkbox" />
               Actief (zichtbaar in de webshop)
             </label>
           </div>
 
-          <div class="form-actions">
+          <div class="flex gap-3 mt-2">
             <button type="submit" class="btn btn--primary" [disabled]="saving || uploadingImage">
               {{ saving ? 'Opslaan...' : (editingId ? 'Wijzigingen opslaan' : 'Product aanmaken') }}
             </button>
@@ -135,15 +134,15 @@
             <div class="alert alert--error">{{ categoryError }}</div>
           }
 
-          <div class="category-list">
+          <div class="flex flex-col gap-2 mb-6 max-h-[40vh] overflow-y-auto">
             @if (categories.length === 0) {
-              <p class="empty">Nog geen categorieën aangemaakt.</p>
+              <p class="admin-empty">Nog geen categorieën aangemaakt.</p>
             }
             @for (cat of categories; track cat.id) {
-              <div class="category-row">
+              <div class="flex items-center gap-[0.6rem] px-[0.8rem] py-[0.6rem] border-[1.5px] border-border rounded-lg">
                 @if (editingCategoryId === cat.id) {
                   <input
-                    class="category-row__input"
+                    class="form-control flex-1 px-[0.6rem] py-[0.4rem] text-[0.85rem]"
                     type="text"
                     [(ngModel)]="editingCategoryName"
                     name="editingCategoryName"
@@ -151,7 +150,7 @@
                   <button type="button" class="btn-text" [disabled]="savingCategory" (click)="saveCategoryRename(cat)">Opslaan</button>
                   <button type="button" class="btn-text" (click)="cancelCategoryRename()">Annuleren</button>
                 } @else {
-                  <span class="category-row__name">{{ cat.name }}</span>
+                  <span class="flex-1 text-[0.9rem] text-text">{{ cat.name }}</span>
                   <button type="button" class="btn-icon btn-icon--edit" (click)="startCategoryRename(cat)" title="Hernoemen">✏</button>
                   @if (deleteCategoryConfirmId === cat.id) {
                     <span class="delete-confirm">
@@ -167,9 +166,9 @@
             }
           </div>
 
-          <form class="category-add-form" (ngSubmit)="addCategory()">
+          <form class="flex gap-3" (ngSubmit)="addCategory()">
             <input
-              class="category-add-form__input"
+              class="form-control flex-1"
               type="text"
               placeholder="Nieuwe categorie..."
               [(ngModel)]="newCategoryName"
@@ -182,7 +181,7 @@
 
     <!-- Tabel header -->
     <div class="table-header">
-      <h2>Alle producten <span class="badge">{{ products.length }}</span></h2>
+      <h2>Alle producten <span class="badge ml-2">{{ products.length }}</span></h2>
       <div class="table-header__actions">
         <button class="btn btn--outline" (click)="openCategoryManager()">Categorieën beheren</button>
         <button class="btn btn--primary" (click)="openCreate()">+ Nieuw product</button>
@@ -190,11 +189,11 @@
     </div>
 
     @if (loading) {
-      <div class="loading">Laden...</div>
+      <div class="admin-loading">Laden...</div>
     } @else if (error) {
       <div class="alert alert--error">Kon producten niet laden. Controleer je adminrechten.</div>
     } @else if (products.length === 0) {
-      <div class="empty">Nog geen producten aangemaakt.</div>
+      <div class="admin-empty">Nog geen producten aangemaakt.</div>
     } @else {
       <div class="table-toolbar">
         <input
@@ -244,20 +243,20 @@
           </thead>
           <tbody>
             @if (filteredProducts.length === 0) {
-              <tr><td colspan="6" class="empty">Geen producten gevonden voor deze zoekopdracht/filters.</td></tr>
+              <tr><td colspan="6" class="admin-empty">Geen producten gevonden voor deze zoekopdracht/filters.</td></tr>
             }
             @for (product of filteredProducts; track product.id) {
-              <tr [class.inactive]="!product.isActive">
+              <tr class="[&.inactive]:opacity-[0.55]" [class.inactive]="!product.isActive">
                 <td class="td-name">{{ product.name }}</td>
                 <td>{{ product.category }}</td>
                 <td>€ {{ product.price | number:'1.2-2' }}</td>
                 <td>
-                  <span [class.low-stock]="product.stock <= 3">{{ product.stock }}</span>
+                  <span class="[&.low-stock]:text-[#c0392b] [&.low-stock]:font-bold" [class.low-stock]="product.stock <= 3">{{ product.stock }}</span>
                 </td>
                 <td>
-                  <span class="status-badge"
-                    [class.status-badge--active]="product.isActive"
-                    [class.status-badge--inactive]="!product.isActive">
+                  <span
+                    class="inline-block px-[0.65rem] py-[0.2rem] rounded-[20px] text-xs font-bold"
+                    [ngClass]="product.isActive ? 'bg-[#d4edda] text-[#155724]' : 'bg-[#f8d7da] text-[#721c24]'">
                     {{ product.isActive ? 'Actief' : 'Inactief' }}
                   </span>
                 </td>

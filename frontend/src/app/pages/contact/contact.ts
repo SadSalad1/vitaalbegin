@@ -7,7 +7,6 @@ import { ContactService } from '../../services/contact.service';
   standalone: true,
   imports: [FormsModule],
   templateUrl: './contact.html',
-  styleUrl: './contact.css',
 })
 export class ContactComponent {
   model = { naam: '', email: '', telefoon: '', bericht: '' };

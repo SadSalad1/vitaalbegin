@@ -6,6 +6,5 @@ import { RouterLink } from '@angular/router';
   standalone: true,
   imports: [RouterLink],
   templateUrl: './diensten.html',
-  styleUrl: './diensten.css',
 })
 export class DienstenComponent {}

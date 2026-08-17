@@ -12,7 +12,6 @@ type ContactColumn = 'naam' | 'email' | 'datum' | 'status';
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './admin-contact.html',
-  styleUrl: './admin-contact.css',
 })
 export class AdminContactComponent implements OnInit {
   messages: ContactMessage[] = [];

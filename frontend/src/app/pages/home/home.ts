@@ -12,7 +12,6 @@ const VISIBLE_COUNT = 4;
   standalone: true,
   imports: [RouterLink, CommonModule],
   templateUrl: './home.html',
-  styleUrl: './home.css',
 })
 export class HomeComponent implements OnInit {
   products: Product[] = [];
