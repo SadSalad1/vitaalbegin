@@ -1,4 +1,4 @@
-<div class="page-header">
+<div class="admin-page-header">
   <div class="container">
     <h1>Bestellingen beheren</h1>
     <p>Overzicht van alle bestellingen uit de webshop.</p>
@@ -9,7 +9,7 @@
   <div class="container">
 
     <div class="table-header">
-      <h2>Alle bestellingen <span class="badge">{{ orders.length }}</span></h2>
+      <h2>Alle bestellingen <span class="badge ml-2">{{ orders.length }}</span></h2>
     </div>
 
     @if (statusError) {
@@ -17,11 +17,11 @@
     }
 
     @if (loading) {
-      <div class="loading">Laden...</div>
+      <div class="admin-loading">Laden...</div>
     } @else if (error) {
       <div class="alert alert--error">Kon bestellingen niet laden. Controleer je adminrechten.</div>
     } @else if (orders.length === 0) {
-      <div class="empty">Er zijn nog geen bestellingen geplaatst.</div>
+      <div class="admin-empty">Er zijn nog geen bestellingen geplaatst.</div>
     } @else {
       <div class="table-toolbar">
         <input
@@ -68,7 +68,7 @@
           </thead>
           <tbody>
             @if (filteredOrders.length === 0) {
-              <tr><td colspan="8" class="empty">Geen bestellingen gevonden voor deze zoekopdracht/filters.</td></tr>
+              <tr><td colspan="8" class="admin-empty">Geen bestellingen gevonden voor deze zoekopdracht/filters.</td></tr>
             }
             @for (order of filteredOrders; track order.id) {
               <tr>
@@ -109,28 +109,28 @@
                 </td>
               </tr>
               @if (expandedId === order.id) {
-                <tr class="detail-row">
-                  <td></td>
-                  <td colspan="7">
-                    <div class="detail-panel">
-                      <div class="detail-block">
-                        <h3>Leveradres</h3>
-                        <p>
+                <tr>
+                  <td class="!border-t-0 bg-background"></td>
+                  <td class="!border-t-0 !pt-0 !pb-4 bg-background" colspan="7">
+                    <div class="grid grid-cols-[1fr_2fr] gap-6 bg-white border border-border rounded-lg p-5 max-[700px]:grid-cols-1">
+                      <div>
+                        <h3 class="text-xs uppercase tracking-[0.06em] text-accent-dark font-bold mb-2">Leveradres</h3>
+                        <p class="text-[0.85rem] text-text leading-[1.6]">
                           {{ order.street }}, {{ order.postalCode }} {{ order.city }}
                           @if (order.customerPhone) {
                             <br>Tel: {{ order.customerPhone }}
                           }
                         </p>
                       </div>
-                      <div class="detail-block">
-                        <h3>Artikelen</h3>
-                        <table class="items-table">
+                      <div>
+                        <h3 class="text-xs uppercase tracking-[0.06em] text-accent-dark font-bold mb-2">Artikelen</h3>
+                        <table class="w-full border-collapse text-[0.85rem]">
                           <tbody>
                             @for (item of order.items; track item.id) {
                               <tr>
-                                <td class="items-qty">{{ item.quantity }}×</td>
-                                <td>{{ item.product.name }}</td>
-                                <td class="items-price">€ {{ (item.price * item.quantity) | number:'1.2-2' }}</td>
+                                <td class="!py-1 !px-0 !border-none text-text-muted font-bold w-10">{{ item.quantity }}×</td>
+                                <td class="!py-1 !px-0 !border-none">{{ item.product.name }}</td>
+                                <td class="!py-1 !px-0 !border-none text-right text-text-muted">€ {{ (item.price * item.quantity) | number:'1.2-2' }}</td>
                               </tr>
                             }
                           </tbody>

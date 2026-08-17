@@ -15,7 +15,6 @@ export interface FaqItem {
   standalone: true,
   imports: [],
   templateUrl: './faq-accordion.component.html',
-  styleUrl: './faq-accordion.component.css',
 })
 export class FaqAccordionComponent {
   @Input({ required: true }) items: FaqItem[] = [];

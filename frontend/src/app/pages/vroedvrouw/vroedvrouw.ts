@@ -7,7 +7,6 @@ import { FaqAccordionComponent, FaqItem } from '../../components/faq-accordion/f
   standalone: true,
   imports: [RouterLink, FaqAccordionComponent],
   templateUrl: './vroedvrouw.html',
-  styleUrl: './vroedvrouw.css',
 })
 export class VroedvrouwComponent {
   faqs: FaqItem[] = [

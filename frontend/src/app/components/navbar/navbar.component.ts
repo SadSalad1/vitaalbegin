@@ -9,7 +9,10 @@ import { CartService } from '../../services/cart.service';
   standalone: true,
   imports: [RouterLink, RouterLinkActive, AsyncPipe],
   templateUrl: './navbar.component.html',
-  styleUrl: './navbar.component.css',
+  // Alle styling gebeurt via Tailwind-utility-classes in het template; enkel de :host-regel
+  // (display: block voor het custom element zelf) kan niet als HTML-class uitgedrukt worden,
+  // vandaar hier als host-metadata i.p.v. in een apart CSS-bestand.
+  host: { class: 'block' },
 })
 export class NavbarComponent {
   menuOpen = false;

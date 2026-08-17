@@ -27,7 +27,6 @@ interface CheckoutModel {
   standalone: true,
   imports: [CommonModule, RouterLink, FormsModule],
   templateUrl: './checkout.html',
-  styleUrl: './checkout.css',
 })
 export class CheckoutComponent implements OnInit, OnDestroy {
   model: CheckoutModel = {

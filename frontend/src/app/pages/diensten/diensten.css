@@ -1,7 +1,0 @@
-/*
-  De gedeelde stijlen die hier vroeger stonden (page-header, dienst-highlight,
-  services-grid, service-item, locaties, ...) zijn verplaatst naar de globale
-  styles.css, zodat de nieuwe pagina's /vroedvrouw en /acupunctuur ze ook
-  kunnen hergebruiken zonder alles te dupliceren. Hier komen enkel stijlen
-  die uniek zijn voor de diensten-overzichtspagina zelf (momenteel geen).
-*/

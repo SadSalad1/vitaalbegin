@@ -17,7 +17,6 @@ const STATUS_LABELS: Record<OrderStatus, string> = {
   standalone: true,
   imports: [CommonModule, RouterLink],
   templateUrl: './bestellingen.html',
-  styleUrl: './bestellingen.css',
 })
 export class BestellingenComponent implements OnInit {
   orders: Order[] = [];

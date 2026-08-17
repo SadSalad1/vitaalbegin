@@ -11,7 +11,7 @@
 
     <!-- Zoeken, filteren op categorie/voorraad en sorteren -->
     @if (!loading && !error && products.length > 0) {
-      <div class="table-toolbar shop-toolbar">
+      <div class="table-toolbar mb-10">
         <input
           class="table-search"
           type="search"
@@ -20,7 +20,7 @@
           name="searchTerm" />
 
         @if (categories.length > 0) {
-          <select class="filter-select shop-toolbar__category" [(ngModel)]="selectedCategory" name="selectedCategory">
+          <select class="filter-select flex-none w-auto min-w-[180px]" [(ngModel)]="selectedCategory" name="selectedCategory">
             <option value="all">Alle categorieën</option>
             @for (cat of categories; track cat.id) {
               <option [value]="cat.name">{{ cat.name }}</option>
@@ -28,7 +28,7 @@
           </select>
         }
 
-        <select class="filter-select shop-toolbar__sort" [(ngModel)]="sortOption" name="sortOption">
+        <select class="filter-select flex-none w-auto min-w-[180px]" [(ngModel)]="sortOption" name="sortOption">
           <option value="default">Sorteer op...</option>
           <option value="name-asc">Naam (A-Z)</option>
           <option value="name-desc">Naam (Z-A)</option>
@@ -36,8 +36,8 @@
           <option value="price-desc">Prijs (hoog - laag)</option>
         </select>
 
-        <label class="shop-toolbar__checkbox">
-          <input type="checkbox" [(ngModel)]="onlyInStock" name="onlyInStock" />
+        <label class="flex items-center gap-[0.45rem] text-[0.85rem] text-text-muted whitespace-nowrap cursor-pointer">
+          <input class="w-[15px] h-[15px] cursor-pointer" type="checkbox" [(ngModel)]="onlyInStock" name="onlyInStock" />
           Enkel op voorraad
         </label>
 
@@ -70,18 +70,18 @@
       <div class="empty-state">
         <p>Geen producten gevonden voor deze zoekopdracht/filters.</p>
         @if (hasActiveFilters) {
-          <button type="button" class="table-toolbar__reset" (click)="resetFilters()">Filters wissen</button>
+          <button type="button" class="table-toolbar__reset mt-2" (click)="resetFilters()">Filters wissen</button>
         }
       </div>
     } @else {
-      <div class="products-grid">
+      <div class="grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-7 max-[560px]:grid-cols-2 max-[560px]:gap-4">
         @for (product of filteredProducts; track product.id) {
-          <div class="product-card card" (click)="openProductDetail(product)">
-            <div class="product-card__image">
+          <div class="card group flex flex-col cursor-pointer" (click)="openProductDetail(product)">
+            <div class="relative aspect-square bg-background-alt overflow-hidden">
               @if (product.imageUrl) {
-                <img [src]="product.imageUrl" [alt]="product.name">
+                <img class="w-full h-full object-contain p-5 transition-transform duration-300 group-hover:scale-[1.06]" [src]="product.imageUrl" [alt]="product.name">
               } @else {
-                <div class="product-card__placeholder">
+                <div class="w-full h-full flex items-center justify-center text-border">
                   <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
                     <rect x="3" y="3" width="18" height="18" rx="2"/>
                     <circle cx="8.5" cy="8.5" r="1.5"/>
@@ -90,22 +90,21 @@
                 </div>
               }
               @if (product.stock === 0) {
-                <span class="product-card__badge product-card__badge--sold-out">Uitverkocht</span>
+                <span class="absolute top-3 left-3 px-[0.65rem] py-1 rounded-[20px] text-xs font-bold bg-[#e74c3c] text-white">Uitverkocht</span>
               } @else if (product.stock <= 5) {
-                <span class="product-card__badge product-card__badge--low">Nog {{ product.stock }} over</span>
+                <span class="absolute top-3 left-3 px-[0.65rem] py-1 rounded-[20px] text-xs font-bold bg-[#f39c12] text-white">Nog {{ product.stock }} over</span>
               }
             </div>
-            <div class="product-card__body">
-              <span class="product-card__category">{{ product.category }}</span>
-              <h3>{{ product.name }}</h3>
-              <p class="product-card__desc">{{ product.description | slice:0:100 }}{{ product.description.length > 100 ? '…' : '' }}</p>
-              <div class="product-card__footer">
-                <span class="product-card__price">€ {{ product.price | number:'1.2-2' }}</span>
+            <div class="p-5 flex flex-col flex-1 gap-[0.4rem]">
+              <span class="text-xs font-bold uppercase tracking-[0.06em] text-accent-dark">{{ product.category }}</span>
+              <h3 class="font-body text-base font-bold text-text leading-[1.4]">{{ product.name }}</h3>
+              <p class="text-[0.85rem] text-text-muted leading-[1.6] flex-1">{{ product.description | slice:0:100 }}{{ product.description.length > 100 ? '…' : '' }}</p>
+              <div class="flex justify-between items-center mt-3 gap-2">
+                <span class="text-[1.2rem] font-bold text-primary">€ {{ product.price | number:'1.2-2' }}</span>
                 <button
-                  class="btn btn--primary"
+                  class="btn btn--primary px-4 py-2 text-[0.8rem] [&.btn--added]:bg-accent-dark [&.btn--added]:border-accent-dark disabled:opacity-50 disabled:cursor-not-allowed disabled:!bg-text-muted disabled:!border-text-muted"
                   [class.btn--added]="addedProductId === product.id"
                   [disabled]="product.stock === 0 || addingProductId === product.id"
-                  [class.btn--disabled]="product.stock === 0"
                   (click)="$event.stopPropagation(); addToCart(product)">
                   @if (product.stock === 0) {
                     Uitverkocht
@@ -127,18 +126,18 @@
     <!-- Productdetailpopup: volledige, niet-afgekapte info + vanuit hier ook toevoegen aan de winkelmand -->
     @if (selectedProduct) {
       <div class="modal-overlay" (click)="closeProductDetail()">
-        <div class="modal-card modal-content product-detail-modal" (click)="$event.stopPropagation()">
+        <div class="modal-card modal-content max-w-[720px]" (click)="$event.stopPropagation()">
           <div class="modal-header">
             <h2>{{ selectedProduct.name }}</h2>
             <button type="button" class="modal-close" (click)="closeProductDetail()" aria-label="Sluiten">✕</button>
           </div>
 
-          <div class="product-detail">
-            <div class="product-card__image product-detail__image">
+          <div class="grid grid-cols-[220px_1fr] gap-7 max-[560px]:grid-cols-1">
+            <div class="relative aspect-square bg-background-alt overflow-hidden rounded-[10px]">
               @if (selectedProduct.imageUrl) {
-                <img [src]="selectedProduct.imageUrl" [alt]="selectedProduct.name">
+                <img class="w-full h-full object-contain p-5" [src]="selectedProduct.imageUrl" [alt]="selectedProduct.name">
               } @else {
-                <div class="product-card__placeholder">
+                <div class="w-full h-full flex items-center justify-center text-border">
                   <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
                     <rect x="3" y="3" width="18" height="18" rx="2"/>
                     <circle cx="8.5" cy="8.5" r="1.5"/>
@@ -147,23 +146,22 @@
                 </div>
               }
               @if (selectedProduct.stock === 0) {
-                <span class="product-card__badge product-card__badge--sold-out">Uitverkocht</span>
+                <span class="absolute top-3 left-3 px-[0.65rem] py-1 rounded-[20px] text-xs font-bold bg-[#e74c3c] text-white">Uitverkocht</span>
               } @else if (selectedProduct.stock <= 5) {
-                <span class="product-card__badge product-card__badge--low">Nog {{ selectedProduct.stock }} over</span>
+                <span class="absolute top-3 left-3 px-[0.65rem] py-1 rounded-[20px] text-xs font-bold bg-[#f39c12] text-white">Nog {{ selectedProduct.stock }} over</span>
               }
             </div>
 
-            <div class="product-detail__body">
-              <span class="product-card__category">{{ selectedProduct.category }}</span>
-              <p class="product-detail__desc">{{ selectedProduct.description }}</p>
+            <div class="flex flex-col gap-3">
+              <span class="text-xs font-bold uppercase tracking-[0.06em] text-accent-dark">{{ selectedProduct.category }}</span>
+              <p class="text-[0.95rem] text-text-muted leading-[1.7] whitespace-pre-line">{{ selectedProduct.description }}</p>
 
-              <div class="product-detail__footer">
-                <span class="product-card__price">€ {{ selectedProduct.price | number:'1.2-2' }}</span>
+              <div class="flex items-center justify-between gap-4 mt-auto pt-2">
+                <span class="text-[1.2rem] font-bold text-primary">€ {{ selectedProduct.price | number:'1.2-2' }}</span>
                 <button
-                  class="btn btn--primary"
+                  class="btn btn--primary [&.btn--added]:bg-accent-dark [&.btn--added]:border-accent-dark disabled:opacity-50 disabled:cursor-not-allowed disabled:!bg-text-muted disabled:!border-text-muted"
                   [class.btn--added]="addedProductId === selectedProduct.id"
                   [disabled]="selectedProduct.stock === 0 || addingProductId === selectedProduct.id"
-                  [class.btn--disabled]="selectedProduct.stock === 0"
                   (click)="addToCart(selectedProduct)">
                   @if (selectedProduct.stock === 0) {
                     Uitverkocht
@@ -186,22 +184,22 @@
 </section>
 
 <!-- Info banner -->
-<div class="info-banner">
-  <div class="container info-banner__inner">
-    <div class="info-banner__item">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+<div class="bg-background-alt border-t border-border py-8">
+  <div class="container flex justify-center gap-12 flex-wrap max-[560px]:gap-5">
+    <div class="flex items-center gap-[0.6rem] text-[0.9rem] font-bold text-text-muted">
+      <svg class="text-accent-dark shrink-0" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
         <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/>
       </svg>
       <span>Levering aan huis</span>
     </div>
-    <div class="info-banner__item">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+    <div class="flex items-center gap-[0.6rem] text-[0.9rem] font-bold text-text-muted">
+      <svg class="text-accent-dark shrink-0" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
         <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
       </svg>
       <span>Kwaliteitsproducten</span>
     </div>
-    <div class="info-banner__item">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+    <div class="flex items-center gap-[0.6rem] text-[0.9rem] font-bold text-text-muted">
+      <svg class="text-accent-dark shrink-0" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
         <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/>
       </svg>
       <span>Aanbevolen door Inge</span>

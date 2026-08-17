@@ -7,7 +7,6 @@ import { FaqAccordionComponent, FaqItem } from '../../components/faq-accordion/f
   standalone: true,
   imports: [RouterLink, FaqAccordionComponent],
   templateUrl: './acupunctuur.html',
-  styleUrl: './acupunctuur.css',
 })
 export class AcupunctuurComponent {
   // LET OP: de originele tekst op vitaalbegin.be liet de naam van de

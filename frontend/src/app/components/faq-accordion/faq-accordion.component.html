@@ -1,17 +1,20 @@
-<div class="faq-accordion">
+<div class="flex flex-col gap-3 max-w-[780px] mx-auto">
   @for (item of items; track item.vraag; let i = $index) {
-    <div class="faq-item" [class.faq-item--open]="isOpen(i)">
+    <div
+      class="group/faq bg-white border border-border rounded-lg overflow-hidden transition-colors duration-200 [&.faq-item--open]:border-accent-dark"
+      [class.faq-item--open]="isOpen(i)"
+    >
       <button
         type="button"
-        class="faq-item__question"
+        class="w-full flex items-center justify-between gap-4 px-6 py-[1.1rem] bg-transparent border-none text-left font-body text-base font-bold text-primary"
         (click)="toggle(i)"
         [attr.aria-expanded]="isOpen(i)"
       >
         <span>{{ item.vraag }}</span>
-        <span class="faq-item__icon" aria-hidden="true">+</span>
+        <span class="shrink-0 w-6 h-6 rounded-full bg-background-alt text-primary flex items-center justify-center text-[1.1rem] leading-none transition-transform duration-200 group-[.faq-item--open]/faq:rotate-45" aria-hidden="true">+</span>
       </button>
       @if (isOpen(i)) {
-        <div class="faq-item__answer">
+        <div class="px-6 pb-5 text-text-muted text-[0.95rem] leading-[1.7]">
           <p>{{ item.antwoord }}</p>
         </div>
       }

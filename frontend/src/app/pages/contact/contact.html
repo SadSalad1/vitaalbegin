@@ -6,11 +6,11 @@
 </div>
 
 <section class="section">
-  <div class="container contact-layout">
+  <div class="container grid grid-cols-[1fr_340px] gap-16 items-start max-[820px]:grid-cols-1 max-[820px]:gap-10">
 
     <!-- Contactformulier -->
-    <div class="contact-form-wrap">
-      <h2>Stuur een bericht</h2>
+    <div>
+      <h2 class="form-heading">Stuur een bericht</h2>
 
       @if (success) {
         <div class="alert alert--success">
@@ -31,6 +31,7 @@
           <div class="form-group">
             <label for="naam">Naam *</label>
             <input
+              class="form-control"
               id="naam"
               name="naam"
               type="text"
@@ -48,6 +49,7 @@
           <div class="form-group">
             <label for="email">E-mailadres *</label>
             <input
+              class="form-control"
               id="email"
               name="email"
               type="email"
@@ -70,6 +72,7 @@
         <div class="form-group">
           <label for="telefoon">Telefoonnummer <span class="optional">(optioneel)</span></label>
           <input
+            class="form-control"
             id="telefoon"
             name="telefoon"
             type="tel"
@@ -81,6 +84,7 @@
         <div class="form-group">
           <label for="bericht">Bericht *</label>
           <textarea
+            class="form-control"
             id="bericht"
             name="bericht"
             [(ngModel)]="model.bericht"
@@ -101,7 +105,7 @@
 
         <button
           type="submit"
-          class="btn btn--primary"
+          class="btn btn--primary mt-2 px-10 py-[0.85rem] text-base disabled:opacity-[0.65] disabled:cursor-not-allowed"
           [disabled]="sending"
         >
           @if (sending) {
@@ -115,35 +119,35 @@
     </div>
 
     <!-- Contactinfo -->
-    <aside class="contact-info">
-      <div class="contact-info__photo">
-        <img src="/images/Vitaalbegin-praktijk-7.jpg" alt="Inge Van Goubergen – vroedvrouw en acupuncturist">
+    <aside class="bg-background-alt rounded-xl p-8">
+      <div class="w-full h-[260px] rounded-lg overflow-hidden mb-6">
+        <img class="w-full h-full object-cover object-[50%_50%] block" src="/images/Vitaalbegin-praktijk-7.jpg" alt="Inge Van Goubergen – vroedvrouw en acupuncturist">
       </div>
-      <h2>Contactgegevens</h2>
+      <h2 class="form-heading">Contactgegevens</h2>
 
-      <div class="info-block">
-        <h3>Praktijk Tongerlo (Westerlo)</h3>
-        <p>Populierenstraat 2<br>2260 Tongerlo</p>
-      </div>
-
-      <div class="info-block">
-        <h3>Praktijk Turnhout</h3>
-        <p>Groepspraktijk ToBE-Kempen<br>Hendrik Consciencestraat 20<br>2300 Turnhout</p>
+      <div class="mb-6 pb-6 border-b border-border last:mb-0 last:pb-0 last:border-b-0">
+        <h3 class="text-[0.85rem] uppercase tracking-[0.08em] text-accent-dark font-bold mb-[0.4rem]">Praktijk Tongerlo (Westerlo)</h3>
+        <p class="text-text text-[0.95rem] leading-[1.6]">Populierenstraat 2<br>2260 Tongerlo</p>
       </div>
 
-      <div class="info-block">
-        <h3>Telefoon</h3>
-        <p><a href="tel:+32485203675">0485 203 675</a></p>
+      <div class="mb-6 pb-6 border-b border-border last:mb-0 last:pb-0 last:border-b-0">
+        <h3 class="text-[0.85rem] uppercase tracking-[0.08em] text-accent-dark font-bold mb-[0.4rem]">Praktijk Turnhout</h3>
+        <p class="text-text text-[0.95rem] leading-[1.6]">Groepspraktijk ToBE-Kempen<br>Hendrik Consciencestraat 20<br>2300 Turnhout</p>
       </div>
 
-      <div class="info-block">
-        <h3>E-mail</h3>
-        <p><a href="mailto:info@vitaalbegin.be">info&#64;vitaalbegin.be</a></p>
+      <div class="mb-6 pb-6 border-b border-border last:mb-0 last:pb-0 last:border-b-0">
+        <h3 class="text-[0.85rem] uppercase tracking-[0.08em] text-accent-dark font-bold mb-[0.4rem]">Telefoon</h3>
+        <p class="text-text text-[0.95rem] leading-[1.6]"><a class="text-primary font-bold" href="tel:+32485203675">0485 203 675</a></p>
       </div>
 
-      <div class="info-block">
-        <h3>Afspraken</h3>
-        <p>Enkel op afspraak, geen vaste openingsuren.</p>
+      <div class="mb-6 pb-6 border-b border-border last:mb-0 last:pb-0 last:border-b-0">
+        <h3 class="text-[0.85rem] uppercase tracking-[0.08em] text-accent-dark font-bold mb-[0.4rem]">E-mail</h3>
+        <p class="text-text text-[0.95rem] leading-[1.6]"><a class="text-primary font-bold" href="mailto:info@vitaalbegin.be">info&#64;vitaalbegin.be</a></p>
+      </div>
+
+      <div class="mb-6 pb-6 border-b border-border last:mb-0 last:pb-0 last:border-b-0">
+        <h3 class="text-[0.85rem] uppercase tracking-[0.08em] text-accent-dark font-bold mb-[0.4rem]">Afspraken</h3>
+        <p class="text-text text-[0.95rem] leading-[1.6]">Enkel op afspraak, geen vaste openingsuren.</p>
       </div>
     </aside>
 

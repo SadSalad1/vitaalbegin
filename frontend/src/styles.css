@@ -1,656 +1,572 @@
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap');
+@import "tailwindcss";
 
-:root {
-  --primary: #5C2B2B;
-  --primary-dark: #3D1A1A;
-  --primary-light: #8B4444;
-  --background: #FAF5F0;
-  --background-alt: #F0E6D8;
-  --accent: #A8C5A0;
-  --accent-dark: #7A9E74;
-  --text: #2C1A1A;
-  --text-muted: #7A6060;
-  --white: #FFFFFF;
-  --border: #E8D5C5;
-  --shadow: rgba(92, 43, 43, 0.12);
+/* Design tokens: dezelfde kleuren/fonts als voorheen (:root vars), nu als Tailwind-theme
+   zodat er overal utility-classes van gegenereerd worden (bg-primary, text-accent,
+   font-display, ...) i.p.v. losse CSS custom properties. */
+@theme {
+  --color-primary: #5C2B2B;
+  --color-primary-dark: #3D1A1A;
+  --color-primary-light: #8B4444;
+  --color-background: #FAF5F0;
+  --color-background-alt: #F0E6D8;
+  --color-accent: #A8C5A0;
+  --color-accent-dark: #7A9E74;
+  --color-text: #2C1A1A;
+  --color-text-muted: #7A6060;
+  --color-border: #E8D5C5;
+  --color-shadow: rgba(92, 43, 43, 0.12);
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
 
-html {
-  scroll-behavior: smooth;
-}
+  body {
+    @apply font-body text-text bg-background text-base leading-[1.7];
+  }
 
-body {
-  font-family: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 16px;
-  line-height: 1.7;
-  color: var(--text);
-  background-color: var(--background);
-}
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display text-primary leading-[1.25];
+  }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: 'Playfair Display', Georgia, serif;
-  line-height: 1.25;
-  color: var(--primary);
-}
+  a {
+    @apply no-underline text-inherit;
+  }
 
-a {
-  text-decoration: none;
-  color: inherit;
-}
+  img {
+    @apply max-w-full block;
+  }
 
-img {
-  max-width: 100%;
-  display: block;
-}
-
-button {
-  cursor: pointer;
-  font-family: 'Lato', sans-serif;
-}
-
-/* Utility Classes */
-.container {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 0 1.5rem;
-}
-
-.section {
-  padding: 5rem 0;
-}
-
-.section--alt {
-  background-color: var(--background-alt);
-}
-
-.section__header {
-  text-align: center;
-  margin-bottom: 3rem;
-}
-
-.section__title {
-  font-size: 2.25rem;
-  color: var(--primary);
-  margin-bottom: 0.75rem;
-}
-
-.section__subtitle {
-  font-size: 1.1rem;
-  color: var(--text-muted);
-  max-width: 580px;
-  margin: 0 auto;
-}
-
-.section__cta {
-  text-align: center;
-  margin-top: 2.5rem;
-}
-
-/* Buttons */
-.btn {
-  display: inline-block;
-  padding: 0.75rem 2rem;
-  border-radius: 4px;
-  font-family: 'Lato', sans-serif;
-  font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  border: 2px solid transparent;
-  transition: all 0.2s ease;
-  white-space: nowrap;
-}
-
-.btn--primary {
-  background: var(--primary);
-  color: var(--white);
-  border-color: var(--primary);
-}
-
-.btn--primary:hover {
-  background: var(--primary-dark);
-  border-color: var(--primary-dark);
-}
-
-.btn--outline {
-  background: transparent;
-  color: var(--primary);
-  border-color: var(--primary);
-}
-
-.btn--outline:hover {
-  background: var(--primary);
-  color: var(--white);
-}
-
-.btn--accent {
-  background: var(--accent);
-  color: var(--primary-dark);
-  border-color: var(--accent);
-}
-
-.btn--accent:hover {
-  background: var(--accent-dark);
-  border-color: var(--accent-dark);
-}
-
-.btn--white {
-  background: var(--white);
-  color: var(--primary);
-  border-color: var(--white);
-}
-
-.btn--white:hover {
-  background: var(--background);
-  border-color: var(--background);
-}
-
-/* Card */
-.card {
-  background: var(--white);
-  border-radius: 8px;
-  box-shadow: 0 2px 12px var(--shadow);
-  overflow: hidden;
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 24px var(--shadow);
-}
-
-/* Grid */
-.grid-3 {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
-}
-
-.grid-4 {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.5rem;
-}
-
-@media (max-width: 900px) {
-  .grid-3 { grid-template-columns: repeat(2, 1fr); }
-  .grid-4 { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media (max-width: 560px) {
-  .grid-3 { grid-template-columns: 1fr; }
-  .grid-4 { grid-template-columns: 1fr; }
-  .section__title { font-size: 1.75rem; }
-}
-
-/* Divider */
-.divider {
-  width: 60px;
-  height: 3px;
-  background: var(--accent);
-  margin: 1rem auto;
-  border-radius: 2px;
-}
-
-.divider--left {
-  margin-left: 0;
+  button {
+    @apply cursor-pointer font-body;
+  }
 }
 
 /* ============================================================
-   Diensten-stijlen: gedeeld door /diensten, /vroedvrouw en
-   /acupunctuur (page-header, dienst-highlight, services-grid,
-   locaties, ...). Staat globaal zodat elke dienstenpagina er
-   hetzelfde uitziet zonder CSS te dupliceren per pagina.
+   Gedeelde, herbruikbare "componenten" (knoppen, kaarten, secties, ...) die op meerdere
+   pagina's gebruikt worden. In Tailwind-stijl uitgedrukt via @apply i.p.v. losse
+   handgeschreven CSS-waarden, maar met dezelfde class-namen zodat bestaande templates
+   (webshop, diensten, admin, ...) ze zonder wijziging kunnen blijven gebruiken.
    ============================================================ */
-.page-header {
-  background: var(--primary);
-  padding: 4rem 0 3rem;
-  text-align: center;
-}
-
-.page-header h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: 3rem;
-  color: #fff;
-  margin-bottom: 0.75rem;
-}
-
-.page-header p {
-  font-size: 1.1rem;
-  color: rgba(255, 255, 255, 0.75);
-}
-
-/* Intro dienst blokken */
-.diensten-intro {
-  display: flex;
-  flex-direction: column;
-  gap: 3rem;
-}
-
-.dienst-highlight {
-  display: grid;
-  grid-template-columns: 80px 1fr;
-  gap: 1.5rem;
-  padding: 2rem;
-  background: var(--white);
-  border-radius: 8px;
-  box-shadow: 0 2px 12px var(--shadow);
-  border-left: 4px solid var(--accent);
-}
-
-.dienst-highlight__photo {
-  grid-column: 1 / -1;
-  height: 540px;
-  border-radius: 8px;
-  overflow: hidden;
-}
-
-.dienst-highlight__photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-/* Portretfoto: laat het gezicht + hoofd volledig zien i.p.v. centreren */
-.dienst-highlight__photo--face img {
-  object-position: 50% 40%;
-}
-
-/* Behandelfoto: laat de patiënt op de tafel mee in beeld komen */
-.dienst-highlight__photo--action img {
-  object-position: 50% 50%;
-}
-
-.dienst-highlight__icon {
-  width: 64px;
-  height: 64px;
-  background: var(--background-alt);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--primary);
-  flex-shrink: 0;
-}
-
-.dienst-highlight h2 {
-  font-size: 1.6rem;
-  margin-bottom: 0.75rem;
-}
-
-.dienst-highlight p {
-  color: var(--text-muted);
-  line-height: 1.7;
-  margin-bottom: 1rem;
-}
-
-.dienst-highlight__list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-
-.dienst-highlight__list li {
-  font-size: 0.9rem;
-  color: var(--text-muted);
-  padding-left: 1.25rem;
-  position: relative;
-}
-
-.dienst-highlight__list li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.55em;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent-dark);
-}
-
-/* Actielink onderaan een dienst-highlight blok (bv. "Meer info & tarieven") */
-.dienst-highlight__cta {
-  margin-top: 0.5rem;
-}
-
-/* Services grid */
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 1.5rem;
-}
-
-.service-item {
-  background: var(--white);
-  border-radius: 8px;
-  padding: 1.75rem;
-  box-shadow: 0 2px 12px var(--shadow);
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.service-item__header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-}
-
-.service-item__header h3 {
-  font-size: 1.2rem;
-}
-
-.service-item__meta {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  flex-shrink: 0;
-}
-
-.service-item__price {
-  font-weight: 700;
-  color: var(--primary);
-  font-size: 1.1rem;
-}
-
-.service-item__desc {
-  font-size: 0.9rem;
-  color: var(--text-muted);
-  line-height: 1.7;
-  flex: 1;
-}
-
-.service-item .btn {
-  align-self: flex-start;
-  margin-top: auto;
-  padding: 0.6rem 1.5rem;
-  font-size: 0.875rem;
-}
-
-/* Tarieven: meestal maar 2 kaarten. Met de gewone services-grid
-   (auto-fill) blijven die dan links uitgelijnd i.p.v. gecentreerd omdat
-   de grid ruimte reserveert voor een 3e kolom. Deze modifier-klasse zet
-   de kaarten in plaats daarvan als een gecentreerde flex-groep. */
-.tarieven-grid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-
-.tarieven-grid .service-item {
-  flex: 0 1 320px;
-}
-
-/* States */
-.loading-state,
-.error-state,
-.empty-state {
-  text-align: center;
-  padding: 4rem 0;
-  color: var(--text-muted);
-}
-
-.spinner {
-  width: 40px;
-  height: 40px;
-  border: 3px solid var(--border);
-  border-top-color: var(--primary);
-  border-radius: 50%;
-  animation: spin 0.8s linear infinite;
-  margin: 0 auto 1rem;
-}
-
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-
-/* Locaties */
-.locaties {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2rem;
-}
-
-.locatie-card {
-  background: var(--white);
-  border-radius: 8px;
-  padding: 2rem;
-  box-shadow: 0 2px 12px var(--shadow);
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.locatie-card__photo {
-  width: 100%;
-  height: 280px;
-  border-radius: 8px;
-  overflow: hidden;
-  margin-bottom: 0.25rem;
-}
-
-.locatie-card__photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.locatie-card svg {
-  color: var(--primary);
-}
-
-.locatie-card h3 {
-  font-size: 1.3rem;
-}
-
-.locatie-card p {
-  color: var(--text-muted);
-  font-size: 0.9rem;
-  line-height: 1.6;
-}
-
-.locatie-card p.locatie-card__address {
-  font-family: 'Lato', sans-serif;
-  font-weight: 700;
-  font-size: 1rem;
-  letter-spacing: 0.01em;
-  color: var(--white);
-  background: var(--primary);
-  border-radius: 6px;
-  padding: 0.5rem 1rem;
-  line-height: 1.4;
-}
-
-.locatie-card__actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem;
-  margin-top: 1rem;
-}
-
-@media (max-width: 700px) {
-  .dienst-highlight {
-    grid-template-columns: 1fr;
+@layer components {
+  .container {
+    @apply max-w-[1100px] mx-auto px-6;
   }
 
-  .dienst-highlight__photo {
-    height: 320px;
+  .section {
+    @apply py-20;
   }
 
-  .locaties {
-    grid-template-columns: 1fr;
+  .section--alt {
+    @apply bg-background-alt;
+  }
+
+  .section__header {
+    @apply text-center mb-12;
+  }
+
+  .section__title {
+    @apply text-[2.25rem] text-primary mb-3 max-[560px]:text-[1.75rem];
+  }
+
+  .section__subtitle {
+    @apply text-[1.1rem] text-text-muted max-w-[580px] mx-auto;
+  }
+
+  .section__cta {
+    @apply text-center mt-10;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-block px-8 py-3 rounded font-body text-[0.95rem] font-bold tracking-[0.03em] border-2 border-transparent transition-all duration-200 ease-in-out whitespace-nowrap;
+  }
+
+  .btn--primary {
+    @apply bg-primary text-white border-primary hover:bg-primary-dark hover:border-primary-dark;
+  }
+
+  .btn--outline {
+    @apply bg-transparent text-primary border-primary hover:bg-primary hover:text-white;
+  }
+
+  .btn--accent {
+    @apply bg-accent text-primary-dark border-accent hover:bg-accent-dark hover:border-accent-dark;
+  }
+
+  .btn--white {
+    @apply bg-white text-primary border-white hover:bg-background hover:border-background;
+  }
+
+  /* Gebruikt op donkere achtergronden (hero, cta-banner): witte outline-knop. */
+  .btn--outline-white {
+    @apply inline-block px-8 py-3 rounded font-body text-[0.95rem] font-bold tracking-[0.03em] bg-transparent text-white border-2 border-white/70 transition-all duration-200 hover:bg-white/15 hover:border-white;
+  }
+
+  /* Kleine label/pil, o.a. gebruikt in de admin-tabellen (producten, bestellingen, contact).
+     Was voorheen in elk van die componenten apart gedupliceerd — nu één keer gedeeld. */
+  .badge {
+    @apply inline-block px-[0.6rem] py-[0.1rem] bg-background-alt text-text-muted font-body rounded-[20px] text-[0.8rem] font-bold align-middle;
+  }
+
+  .badge--price {
+    @apply bg-accent text-primary-dark;
+  }
+
+  .badge--unread {
+    @apply bg-[#fdecea] text-[#c0392b];
+  }
+
+  /* ============================================================
+     Admin-tabellen: gedeelde header, tabel-opmaak en rij-acties voor de drie
+     admin-overzichten (producten, bestellingen, contact). Was voorheen in elk
+     van die drie componenten apart gedupliceerd.
+     ============================================================ */
+  .admin-page-header {
+    @apply bg-primary pt-12 pb-10 text-center;
+  }
+  .admin-page-header h1 {
+    @apply font-display text-[2.5rem] text-white mb-2;
+  }
+  .admin-page-header p {
+    @apply text-base text-white/75;
+  }
+
+  .table-header {
+    @apply flex items-center justify-between gap-4 flex-wrap mb-4;
+  }
+  .table-header h2 {
+    @apply font-display text-[1.4rem] text-primary;
+  }
+  .table-header__actions {
+    @apply flex items-center gap-3;
+  }
+
+  .table-wrap {
+    @apply overflow-x-auto rounded-[10px] border border-border;
+  }
+  .table-wrap table {
+    @apply w-full border-collapse text-[0.9rem];
+  }
+  .table-wrap thead tr {
+    @apply bg-background-alt;
+  }
+  .table-wrap th {
+    @apply px-4 py-3 text-left text-[0.8rem] font-bold uppercase tracking-[0.06em] text-text-muted whitespace-nowrap;
+  }
+  .table-wrap td {
+    @apply px-4 py-3 border-t border-border align-middle;
+  }
+  .table-wrap tr:hover td {
+    @apply bg-background;
+  }
+  .td-name {
+    @apply font-bold text-text;
+  }
+  .td-sub {
+    @apply text-[0.78rem] text-text-muted;
+  }
+  .td-total {
+    @apply font-bold text-primary whitespace-nowrap;
+  }
+  .td-actions {
+    @apply flex items-center gap-2 whitespace-nowrap;
+  }
+  .td-expand {
+    @apply w-10;
+  }
+
+  .btn-icon {
+    @apply bg-transparent border-[1.5px] border-border rounded-md px-2 py-[0.3rem] cursor-pointer text-[0.9rem] transition-colors duration-150;
+  }
+  .btn-icon--edit:hover {
+    @apply bg-[#e8f4fd] border-[#3498db];
+  }
+  .btn-icon--delete:hover {
+    @apply bg-[#fdecea] border-[#e74c3c];
+  }
+
+  .delete-confirm {
+    @apply flex items-center gap-[0.35rem] text-[0.85rem];
+  }
+  .btn-text {
+    @apply bg-transparent border-none cursor-pointer text-[0.85rem] font-bold px-[0.2rem] underline;
+  }
+  .btn-text--danger {
+    @apply text-[#c0392b];
+  }
+
+  .admin-loading,
+  .admin-empty {
+    @apply text-center py-12 text-text-muted;
+  }
+
+  /* Statuslabel voor contactberichten (nieuw/gelezen) op de admin-contactpagina. */
+  .status-badge {
+    @apply inline-block px-[0.6rem] py-[0.3rem] rounded-[20px] text-xs font-bold uppercase tracking-[0.03em] whitespace-nowrap;
+  }
+  .status-badge--nieuw {
+    @apply bg-[#fdecea] text-[#c0392b];
+  }
+  .status-badge--gelezen {
+    @apply bg-[#d4edda] text-[#155724];
+  }
+
+  /* Card */
+  .card {
+    @apply bg-white rounded-lg overflow-hidden shadow-[0_2px_12px_var(--color-shadow)] transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[0_8px_24px_var(--color-shadow)];
+  }
+
+  /* Grid */
+  .grid-3 {
+    @apply grid grid-cols-3 gap-8 max-[900px]:grid-cols-2 max-[560px]:grid-cols-1;
+  }
+
+  .grid-4 {
+    @apply grid grid-cols-4 gap-6 max-[900px]:grid-cols-2 max-[560px]:grid-cols-1;
+  }
+
+  /* Divider */
+  .divider {
+    @apply w-[60px] h-[3px] bg-accent my-4 mx-auto rounded-sm;
+  }
+
+  .divider--left {
+    @apply ml-0;
+  }
+
+  /* ============================================================
+     Diensten-stijlen: gedeeld door /diensten, /vroedvrouw en /acupunctuur
+     (page-header, dienst-highlight, services-grid, locaties, ...).
+     ============================================================ */
+  .page-header {
+    @apply bg-primary pt-16 pb-12 text-center;
   }
 
   .page-header h1 {
-    font-size: 2rem;
+    @apply font-display text-5xl text-white mb-3 max-[700px]:text-3xl;
   }
-}
 
-/* ============================================================
-   Herbruikbare tabel-toolbar: globale zoekbalk + per-kolom filters
-   + sorteerbare kolomkoppen. Gebruikt door elke admin-tabel
-   (producten, bestellingen, contact, ...) zodat dit niet per
-   pagina opnieuw gestyled moet worden.
-   ============================================================ */
-.table-toolbar {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-  margin-bottom: 1rem;
-}
+  .page-header p {
+    @apply text-[1.1rem] text-white/75;
+  }
 
-.table-search {
-  flex: 1 1 260px;
-  min-width: 200px;
-  padding: 0.6rem 0.9rem;
-  border: 1.5px solid var(--border);
-  border-radius: 8px;
-  font-size: 0.9rem;
-  font-family: 'Lato', sans-serif;
-  color: var(--text);
-  background: #fff;
-}
-.table-search:focus { outline: none; border-color: var(--primary); }
+  .diensten-intro {
+    @apply flex flex-col gap-12;
+  }
 
-.table-toolbar__count {
-  font-size: 0.82rem;
-  color: var(--text-muted);
-  white-space: nowrap;
-}
+  .dienst-highlight {
+    @apply grid gap-6 p-8 bg-white rounded-lg shadow-[0_2px_12px_var(--color-shadow)] border-l-4 border-accent max-w-[720px] mx-auto max-[700px]:grid-cols-1;
+    grid-template-columns: 80px 1fr;
+  }
 
-.table-toolbar__reset {
-  background: none;
-  border: 1.5px solid var(--border);
-  border-radius: 8px;
-  padding: 0.45rem 0.8rem;
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--text-muted);
-  white-space: nowrap;
-}
-.table-toolbar__reset:hover { border-color: var(--primary); color: var(--primary); }
+  .dienst-highlight__photo {
+    @apply col-span-full h-[460px] rounded-lg overflow-hidden max-[700px]:h-[280px];
+  }
 
-/* Klikbare kolomkop */
-th.is-sortable {
-  cursor: pointer;
-  user-select: none;
-}
-th.is-sortable:hover { color: var(--primary); }
-th.is-sortable .th-sort-icon {
-  display: inline-block;
-  width: 0.9em;
-  margin-left: 0.3em;
-  font-size: 0.75em;
-  color: var(--primary);
-}
+  .dienst-highlight__photo img {
+    @apply w-full h-full object-cover block;
+  }
 
-/* Filterrij onder de kolomkoppen */
-tr.filter-row { background: var(--background); }
-tr.filter-row th {
-  padding: 0.4rem 0.75rem;
-  text-transform: none;
-  letter-spacing: normal;
-  font-weight: 400;
-}
-.filter-input,
-.filter-select {
-  width: 100%;
-  padding: 0.35rem 0.5rem;
-  border: 1.5px solid var(--border);
-  border-radius: 6px;
-  font-size: 0.8rem;
-  font-family: 'Lato', sans-serif;
-  color: var(--text);
-  background: #fff;
-}
-.filter-input:focus, .filter-select:focus { outline: none; border-color: var(--primary); }
+  /* Portretfoto: laat het gezicht + hoofd volledig zien i.p.v. centreren */
+  .dienst-highlight__photo--face img {
+    object-position: 50% 40%;
+  }
 
-/* ============================================================
-   Herbruikbare popup/modal: donker, semi-transparant overlay over de hele pagina met
-   een wit kaartje gecentreerd erbovenop. De pagina erachter blijft zichtbaar (enkel
-   gedimd) i.p.v. dat de inhoud bovenaan de pagina verschijnt. Gebruikt door o.a. het
-   product-formulier + categorieënbeheer (admin-producten) en de productdetailpopup
-   op de webshop-pagina — hier globaal zodat elke nieuwe popup dit kan hergebruiken
-   i.p.v. de stijl telkens opnieuw te schrijven.
-   ============================================================ */
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(44, 26, 26, 0.55);
-  display: flex;
-  align-items: safe center;
-  justify-content: center;
-  padding: 2rem 1rem;
-  overflow-y: auto;
-  z-index: 1000;
-  animation: modal-overlay-in 0.15s ease-out;
-}
+  /* Behandelfoto: laat de patiënt op de tafel mee in beeld komen */
+  .dienst-highlight__photo--action img {
+    object-position: 50% 50%;
+  }
 
-.modal-content {
-  width: 100%;
-  max-width: 640px;
-  animation: modal-content-in 0.15s ease-out;
-}
+  .dienst-highlight__icon {
+    @apply w-16 h-16 bg-background-alt rounded-full flex items-center justify-center text-primary shrink-0;
+  }
 
-.modal-card {
-  background: #fff;
-  border: 1.5px solid var(--border);
-  border-radius: 12px;
-  padding: 2rem;
-  margin-bottom: 2rem;
-  box-shadow: 0 12px 40px rgba(44, 26, 26, 0.25);
-}
-.modal-card h2 {
-  font-family: 'Playfair Display', serif;
-  color: var(--primary);
-  font-size: 1.4rem;
-  margin-bottom: 1.5rem;
-}
+  .dienst-highlight h2 {
+    @apply text-[1.6rem] mb-3;
+  }
 
-.modal-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
-}
-.modal-header h2 { margin-bottom: 0; }
+  .dienst-highlight p {
+    @apply text-text-muted leading-[1.7] mb-4;
+  }
 
-.modal-close {
-  background: none;
-  border: none;
-  font-size: 1.2rem;
-  line-height: 1;
-  color: var(--text-muted);
-  padding: 0.3rem 0.5rem;
-  border-radius: 6px;
-  flex-shrink: 0;
-}
-.modal-close:hover { color: var(--primary); background: var(--background-alt); }
+  .dienst-highlight__list {
+    @apply list-none flex flex-col gap-[0.4rem];
+  }
 
-@keyframes modal-overlay-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-@keyframes modal-content-in {
-  from { opacity: 0; transform: translateY(-10px) scale(0.98); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
+  .dienst-highlight__list li {
+    @apply text-sm text-text-muted pl-5 relative;
+  }
 
-@media (max-width: 640px) {
-  .modal-overlay { padding: 1rem 0.75rem; }
+  .dienst-highlight__list li::before {
+    content: '';
+    @apply absolute left-0 top-[0.55em] w-1.5 h-1.5 rounded-full bg-accent-dark;
+  }
+
+  .dienst-highlight__cta {
+    @apply mt-2;
+  }
+
+  /* Services grid */
+  .services-grid {
+    @apply grid gap-6;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+
+  .service-item {
+    @apply bg-white rounded-lg p-7 shadow-[0_2px_12px_var(--color-shadow)] flex flex-col gap-3;
+  }
+
+  .service-item__header {
+    @apply flex justify-between items-start gap-2 flex-wrap;
+  }
+
+  .service-item__header h3 {
+    @apply text-xl;
+  }
+
+  .service-item__meta {
+    @apply flex items-center gap-2 shrink-0;
+  }
+
+  .service-item__price {
+    @apply font-bold text-primary text-[1.1rem];
+  }
+
+  .service-item__desc {
+    @apply text-sm text-text-muted leading-[1.7] flex-1;
+  }
+
+  .service-item .btn {
+    @apply self-start mt-auto px-6 py-[0.6rem] text-sm;
+  }
+
+  /* Voor secties met minder kaarten dan de services-grid (auto-fill) aan kolommen reserveert
+     (bv. 2 tarieven-kaarten of 3 "waarbij kan ik helpen"-kaarten) blijven die anders links
+     uitgelijnd i.p.v. gecentreerd. Deze modifier-klasse zet de kaarten in plaats daarvan als
+     gecentreerde flex-groep. */
+  .services-grid--centered {
+    @apply flex flex-wrap justify-center;
+  }
+
+  .services-grid--centered .service-item {
+    flex: 0 1 320px;
+  }
+
+  /* States: gebruikt door o.a. webshop, winkelmand, checkout, mijn-bestellingen en de
+     admin-tabellen. Was voorheen in elk van die pagina's apart gedupliceerd. */
+  .loading-state,
+  .error-state,
+  .empty-state {
+    @apply text-center py-20 text-text-muted flex flex-col items-center gap-4;
+  }
+
+  .spinner {
+    @apply w-11 h-11 border-[3px] border-border rounded-full;
+    border-top-color: var(--color-primary);
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  /* Foutmelding-balk, o.a. bij een mislukte winkelmand-actie of formulierfout. */
+  .alert {
+    @apply px-5 py-4 rounded-lg mb-6 text-[0.95rem];
+  }
+
+  .alert--error {
+    @apply bg-[#f8d7da] text-[#721c24] border border-[#f5c6cb];
+  }
+
+  .alert--success {
+    @apply bg-[#d4edda] text-[#155724] border border-[#c3e6cb];
+  }
+
+  .alert a {
+    @apply text-inherit font-bold;
+  }
+
+  /* ============================================================
+     Formulieren: gebruikt door het contactformulier en de checkout.
+     Was voorheen in beide componenten apart gedupliceerd.
+     ============================================================ */
+  .form-heading {
+    @apply font-display text-[1.6rem] text-primary mb-6;
+  }
+
+  .form-row {
+    @apply grid grid-cols-2 gap-4 max-[560px]:grid-cols-1;
+  }
+
+  .form-group {
+    @apply flex flex-col gap-[0.4rem] mb-5;
+  }
+
+  .form-group label {
+    @apply font-bold text-[0.9rem] text-text;
+  }
+
+  .optional {
+    @apply font-normal text-text-muted text-[0.8rem];
+  }
+
+  .form-control {
+    @apply w-full px-4 py-[0.7rem] border-[1.5px] border-border rounded-lg text-[0.95rem] font-body text-text bg-white transition-colors duration-200 resize-y focus:outline-none focus:border-primary [&.is-invalid]:border-[#c0392b];
+  }
+
+  .field-error {
+    @apply text-[0.8rem] text-[#c0392b];
+  }
+
+  /* ============================================================
+     Bestelstatus: kleurcodes gedeeld door de klant-pagina "Mijn bestellingen"
+     (badge) en het admin-statusveld op "Bestellingen" (select), vandaar hier
+     centraal gedefinieerd i.p.v. in beide componenten apart.
+     ============================================================ */
+  .order-status {
+    @apply px-[0.85rem] py-[0.3rem] rounded-[20px] text-xs font-bold uppercase tracking-[0.04em] whitespace-nowrap;
+  }
+  .order-status--pending   { @apply bg-[#fdf3d9] text-[#8a6d1d]; }
+  .order-status--paid      { @apply bg-[#d9ecfd] text-[#1d5f8a]; }
+  .order-status--shipped   { @apply bg-[#e0d9fd] text-[#4a1d8a]; }
+  .order-status--completed { @apply bg-[#d4edda] text-[#155724]; }
+  .order-status--cancelled { @apply bg-[#f8d7da] text-[#721c24]; }
+
+  .status-select {
+    @apply px-[0.6rem] py-[0.35rem] rounded-[20px] text-[0.78rem] font-bold border-none cursor-pointer uppercase tracking-[0.03em] disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+  .status-select--pending   { @apply bg-[#fdf3d9] text-[#8a6d1d]; }
+  .status-select--paid      { @apply bg-[#d9ecfd] text-[#1d5f8a]; }
+  .status-select--shipped   { @apply bg-[#e0d9fd] text-[#4a1d8a]; }
+  .status-select--completed { @apply bg-[#d4edda] text-[#155724]; }
+  .status-select--cancelled { @apply bg-[#f8d7da] text-[#721c24]; }
+
+  /* Locaties */
+  .locaties {
+    @apply grid grid-cols-2 gap-8 max-w-[880px] mx-auto max-[700px]:grid-cols-1;
+  }
+
+  .locatie-card {
+    @apply bg-white rounded-lg p-8 shadow-[0_2px_12px_var(--color-shadow)] text-center flex flex-col items-center gap-3;
+  }
+
+  .locatie-card__photo {
+    @apply w-full h-[340px] rounded-lg overflow-hidden mb-1;
+  }
+
+  .locatie-card__photo img {
+    @apply w-full h-full object-cover block;
+  }
+
+  .locatie-card svg {
+    @apply text-primary;
+  }
+
+  .locatie-card h3 {
+    @apply text-[1.3rem];
+  }
+
+  .locatie-card p {
+    @apply text-text-muted text-sm leading-[1.6];
+  }
+
+  .locatie-card p.locatie-card__address {
+    @apply font-body font-bold text-base tracking-[0.01em] text-white bg-primary rounded-md px-4 py-2 leading-[1.4];
+  }
+
+  .locatie-card__actions {
+    @apply flex flex-wrap justify-center gap-3 mt-4;
+  }
+
+  /* ============================================================
+     Herbruikbare tabel-toolbar: globale zoekbalk + per-kolom filters + sorteerbare
+     kolomkoppen. Gebruikt door elke admin-tabel (producten, bestellingen, contact, ...).
+     ============================================================ */
+  .table-toolbar {
+    @apply flex items-center gap-3 flex-wrap mb-4;
+  }
+
+  .table-search {
+    @apply flex-[1_1_260px] min-w-[200px] px-[0.9rem] py-[0.6rem] border-[1.5px] border-border rounded-lg text-sm font-body text-text bg-white focus:outline-none focus:border-primary;
+  }
+
+  .table-toolbar__count {
+    @apply text-[0.82rem] text-text-muted whitespace-nowrap;
+  }
+
+  .table-toolbar__reset {
+    @apply bg-transparent border-[1.5px] border-border rounded-lg px-[0.8rem] py-[0.45rem] text-[0.82rem] font-bold text-text-muted whitespace-nowrap hover:border-primary hover:text-primary;
+  }
+
+  /* Klikbare kolomkop */
+  th.is-sortable {
+    @apply cursor-pointer select-none hover:text-primary;
+  }
+  th.is-sortable .th-sort-icon {
+    @apply inline-block w-[0.9em] ml-[0.3em] text-[0.75em] text-primary;
+  }
+
+  /* Filterrij onder de kolomkoppen */
+  tr.filter-row {
+    @apply bg-background;
+  }
+  tr.filter-row th {
+    @apply px-3 py-[0.4rem] normal-case tracking-normal font-normal;
+  }
+  .filter-input,
+  .filter-select {
+    @apply w-full px-2 py-[0.35rem] border-[1.5px] border-border rounded-md text-[0.8rem] font-body text-text bg-white focus:outline-none focus:border-primary;
+  }
+
+  /* ============================================================
+     Herbruikbare popup/modal: donker, semi-transparant overlay met een wit kaartje
+     gecentreerd erbovenop. Gebruikt door o.a. het product-formulier (admin-producten)
+     en de productdetailpopup op de webshop-pagina.
+     ============================================================ */
+  .modal-overlay {
+    @apply fixed inset-0 flex justify-center px-4 py-8 overflow-y-auto z-[1000] max-[640px]:px-3 max-[640px]:py-4;
+    background: rgba(44, 26, 26, 0.55);
+    align-items: safe center;
+    animation: modal-overlay-in 0.15s ease-out;
+  }
+
+  .modal-content {
+    @apply w-full max-w-[640px];
+    animation: modal-content-in 0.15s ease-out;
+  }
+
+  .modal-card {
+    @apply bg-white border-[1.5px] border-border rounded-xl p-8 mb-8;
+    box-shadow: 0 12px 40px rgba(44, 26, 26, 0.25);
+  }
+  .modal-card h2 {
+    @apply font-display text-primary text-[1.4rem] mb-6;
+  }
+
+  .modal-header {
+    @apply flex items-start justify-between gap-4 mb-6;
+  }
+  .modal-header h2 {
+    @apply mb-0;
+  }
+
+  .modal-close {
+    @apply bg-transparent border-none text-xl leading-none text-text-muted px-2 py-[0.3rem] rounded-md shrink-0 hover:text-primary hover:bg-background-alt;
+  }
+
+  @keyframes modal-overlay-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes modal-content-in {
+    from { opacity: 0; transform: translateY(-10px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
 }

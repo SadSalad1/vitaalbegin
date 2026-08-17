@@ -26,7 +26,6 @@ const SORT_STATES: Record<SortOption, SortState<'name' | 'price'>> = {
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './webshop.html',
-  styleUrl: './webshop.css',
 })
 export class WebshopComponent implements OnInit {
   products: Product[] = [];

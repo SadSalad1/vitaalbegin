@@ -20,7 +20,6 @@ type OrderColumn = 'id' | 'customer' | 'date' | 'items' | 'status' | 'total';
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './admin-bestellingen.html',
-  styleUrl: './admin-bestellingen.css',
 })
 export class AdminBestellingenComponent implements OnInit {
   orders: Order[] = [];
