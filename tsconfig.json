@@ -1,0 +1,16 @@
+{
+  // Gedeelde TypeScript-basis voor het hele project, met strict mode aan.
+  // - frontend/tsconfig.json heeft zelf al `strict: true`.
+  // - backend/tsconfig.json herhaalt deze opties bewust (geen `extends`), want de backend-Docker-image
+  //   bevat alleen de map backend/ en kan dit bestand dus niet lezen.
+  // Pas je hier iets aan, pas het dan ook aan in backend/tsconfig.json.
+  "compilerOptions": {
+    "strict": true,
+    // NestJS-entities en DTO's krijgen hun waarden via decorators/TypeORM, niet in de constructor.
+    "strictPropertyInitialization": false,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true
+  },
+  // Dit bestand compileert zelf niets; elke app heeft zijn eigen tsconfig.
+  "files": []
+}

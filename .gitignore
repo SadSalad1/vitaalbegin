@@ -1,3 +1,8 @@
 node_modules/
 dist/
 .env
+# Lokale AI-tooling met persoonlijke instellingen
+.claude/settings.local.json
+coverage/
+playwright-report/
+test-results/

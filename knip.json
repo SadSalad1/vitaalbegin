@@ -1,0 +1,32 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "ignore": [
+    "jest.config.js"
+  ],
+  "workspaces": {
+    ".": {
+      "entry": [
+        "e2e/**/*.ts"
+      ],
+      "ignoreDependencies": [
+        "@auth0/auth0-angular"
+      ]
+    },
+    "backend": {
+      "entry": [
+        "src/main.ts",
+        "src/**/*.spec.ts",
+        "test/**/*.ts"
+      ],
+      "project": [
+        "src/**/*.ts",
+        "test/**/*.ts"
+      ]
+    },
+    "frontend": {
+      "project": [
+        "src/**/*.ts"
+      ]
+    }
+  }
+}
