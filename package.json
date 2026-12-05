@@ -1,5 +1,55 @@
 {
+  "name": "vitaalbegin",
+  "private": true,
+  "description": "Vitaalbegin: Angular-frontend, NestJS-backend en SQL Server (Docker)",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "setup": "npm ci && npm --prefix backend ci && npm --prefix frontend ci",
+    "dev": "docker compose up --build",
+    "build": "npm --prefix backend run build && npm --prefix frontend run build",
+    "test": "npm run test:backend && npm run test:frontend",
+    "test:backend": "npm --prefix backend test",
+    "test:frontend": "npm --prefix frontend test -- --watch=false",
+    "test:coverage": "jest --coverage",
+    "lint": "eslint .",
+    "format": "prettier --write \"backend/src/**/*.ts\" \"backend/test/**/*.ts\" \"frontend/src/**/*.{ts,html,css}\"",
+    "format:check": "prettier --check \"backend/src/**/*.ts\" \"backend/test/**/*.ts\" \"frontend/src/**/*.{ts,html,css}\"",
+    "prepare": "husky",
+    "test:e2e": "playwright test",
+    "knip": "knip --no-exit-code",
+    "size": "size-limit"
+  },
   "dependencies": {
     "@auth0/auth0-angular": "^2.11.0"
-  }
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@playwright/test": "^1.65.2",
+    "@size-limit/file": "^11.2.0",
+    "angular-eslint": "^21.4.0",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.0",
+    "husky": "^9.1.7",
+    "jest": "^30.5.2",
+    "knip": "^5.88.1",
+    "lint-staged": "^16.4.0",
+    "prettier": "^3.10.2",
+    "size-limit": "^11.2.0",
+    "typescript": "~5.9",
+    "typescript-eslint": "^8.74.0"
+  },
+  "lint-staged": {
+    "*.{ts,mjs}": "eslint --fix",
+    "frontend/**/*.html": "eslint --fix"
+  },
+  "size-limit": [
+    {
+      "name": "Frontend JavaScript (gzip)",
+      "path": "frontend/dist/frontend/browser/*.js",
+      "gzip": true,
+      "limit": "500 kB"
+    }
+  ]
 }

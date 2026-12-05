@@ -1,0 +1,104 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm test -- --watch=false
+      - run: npm run build
+      - name: Bundle-grootte controleren (size-limit)
+        working-directory: .
+        run: |
+          npm ci
+          npm run size
+
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  e2e:
+    runs-on: ubuntu-latest
+    needs: [backend, frontend]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Omgeving configureren (alleen testwaarden)
+        run: |
+          printf '%s\n' \
+            'DB_PASSWORD=CiTest_Passw0rd_x1' \
+            'DB_NAME=vitaalbegin_db' \
+            'AUTH0_DOMAIN=ci-placeholder.eu.auth0.com' \
+            'AUTH0_AUDIENCE=https://ci-placeholder' > .env
+      - name: Omgeving starten
+        run: docker compose up -d --build
+      - name: Wachten tot backend en frontend antwoorden
+        run: |
+          timeout 300 bash -c 'until curl -sf http://localhost:3000/api/products >/dev/null && curl -sf http://localhost:4200 >/dev/null; do sleep 5; done'
+      - run: npm run test:e2e
+      - name: Logs bij falen
+        if: failure()
+        run: docker compose logs --tail 100
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report/
+      - name: Omgeving stoppen
+        if: always()
+        run: docker compose down

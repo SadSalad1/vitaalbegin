@@ -1,0 +1,8 @@
+npx lint-staged
+
+# Zoek naar geheimen in de gestage bestanden (vereist gitleaks: https://github.com/gitleaks/gitleaks)
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks protect --staged --redact --config .gitleaks.toml
+else
+  echo "gitleaks is niet geïnstalleerd: controle op geheimen overgeslagen."
+fi
