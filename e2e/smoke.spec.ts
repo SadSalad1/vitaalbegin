@@ -5,7 +5,7 @@ import { expect, test } from '@playwright/test';
 test('homepage toont de hero en de contactknop', async ({ page }) => {
   await page.goto('/');
   await expect(page).toHaveTitle(/Vitaal Begin/);
-  await expect(page.getByText('Een vitaal begin')).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: /Een vitaal begin/ })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Contacteer mij' }).first()).toBeVisible();
 });
 
