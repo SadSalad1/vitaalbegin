@@ -34,7 +34,7 @@
     "husky": "^9.1.7",
     "jest": "^30.5.2",
     "knip": "^5.88.1",
-    "lint-staged": "^16.4.0",
+    "lint-staged": "^17.6.3",
     "prettier": "^3.10.2",
     "size-limit": "^11.2.0",
     "typescript": "~5.9",
